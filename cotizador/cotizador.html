@@ -13,6 +13,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
 
   <style>
+  @font-face {
+    font-family: 'Alex Brush';
+    src: url('assets/fonts/alex-brush.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+  }
     /* ==========================================================================
        1. VARIABLES Y REGLAS DE DISEÑO DE IDENTIDAD VISUAL "ALMEIDA"
        ========================================================================== */
@@ -640,14 +646,19 @@
     </div>
   </div>
 
-  <script>
-    function reiniciarFormulario() {
-      cotizadorApp.reiniciar();
-    }
-    function generarDocumentoPreview() {
-      cotizadorApp.mostrarDocumento();
-    }
-  </script>
+<script>
+  function reiniciarFormulario() {
+    cotizadorApp.reiniciar();
+  }
+  function generarDocumentoPreview() {
+    cotizadorApp.mostrarDocumento();
+  }
+  function volverAlFormulario() {
+    document.getElementById('cotizador-forms').style.display = 'block';
+    document.querySelector('.document-wrapper').style.display = 'none';
+    document.querySelector('.toolbar-container').style.display = 'flex';
+  }
+</script>
 
   <div class="document-wrapper" style="display: none;">
 
@@ -668,8 +679,10 @@
             <span class="doc-type-badge">Hoja de Encargo Pericial</span>
             <div class="doc-meta-item">N.º Expediente: <strong id="expediente-id">EXP-2026-0428</strong></div>
             <div class="doc-meta-item">Fecha de Emisión: <span id="meta-fecha-emision">12 de Septiembre de 2026</span></div>
-            <div class="doc-meta-item">Validez Oferta: <strong>30 días naturales</strong></div>
+            <div class="doc-meta-item">Validez Oferta: <strong id="meta-validez">30 días naturales</strong></div>
             <div class="doc-meta-item">Moneda del Contrato: <strong id="meta-moneda">EUR (€)</strong></div>
+            <div class="doc-meta-item">Nicho: <strong id="nicho-seleccionado">-</strong></div>
+            <div class="doc-meta-item">Modalidad: <strong id="modalidad-seleccionada">-</strong></div>
           </div>
         </header>
 
@@ -830,15 +843,15 @@
                   <span style="font-size: 10px; color: var(--color-text-muted); font-weight: 300;">Análisis de 3 obras + compulsa documental de archivo (Mínimo pericial: 8h a 125 €/h)</span>
                 </td>
                 <td style="text-align: center;">8 Horas</td>
-                <td class="td-money">1.000,00 €</td>
+                <td class="td-money" id="tabla-honorarios-base">1.000,00 €</td>
               </tr>
               <tr>
                 <td>
                   <strong>Factor Multiplicador de Formalidad y Complejidad Técnica</strong><br>
                   <span style="font-size: 10px; color: var(--color-text-muted); font-weight: 300;">Ajuste por Dictamen Judicial / Sucesorio Completo + Vanguardia Cubana (Factores: F_form: 1.5, F_comp: 1.3)</span>
                 </td>
-                <td style="text-align: center;">Factor Ponderado</td>
-                <td class="td-money">450,00 €</td>
+                <td style="text-align: center;">Factor Ponderado: <span id="tabla-factor-formalidad"></span> × <span id="tabla-factor-complejidad"></span> × <span id="tabla-factor-urgencia"></span> × <span id="tabla-factor-volumen"></span></td>
+                <td class="td-money" id="tabla-honorarios-ajustados">450,00 €</td>
               </tr>
               <tr class="row-subtotal">
                 <td colspan="2" style="text-align: right;">SUBTOTAL HONORARIOS PROFESIONALES:</td>
@@ -869,7 +882,7 @@
               </tr>
               <tr class="row-subtotal">
                 <td colspan="2" style="text-align: right;">SUBTOTAL GASTOS REEMBOLSABLES ESTIMADOS:</td>
-                <td class="td-money" style="color: var(--color-text-main);">110,00 €</td>
+                <td class="td-money" id="tabla-gastos-reembolsables" style="color: var(--color-text-main);">110,00 €</td>
               </tr>
 
               <!-- TOTAL GENERAL -->
@@ -936,11 +949,14 @@
         </section>
       </div>
 
-      <!-- Pie de Página 2 -->
-      <footer class="footer-pericial">
-        <span class="footer-left">Luis Manuel Almeida Luis — Perito Tasador de Obras de Arte | La Habana — Internacional</span>
-        <span class="footer-right">Página 2 de 2</span>
-      </footer>
+       <!-- Pie de Página 2 -->
+       <footer class="footer-pericial">
+         <span class="footer-left">Luis Manuel Almeida Luis — Perito Tasador de Obras de Arte | La Habana — Internacional</span>
+         <span class="footer-right">Página 2 de 2</span>
+       </footer>
+       <div style="text-align:center; margin-top:12px;">
+         <button class="btn-action btn-secondary" onclick="volverAlFormulario()">← Volver al Formulario</button>
+       </div>
     </div>
 
   </div>
@@ -964,67 +980,171 @@
       </div>
 
       <!-- Sección Parámetros -->
-      <div style="display: grid; gap: 12px; margin-bottom: 16px;">
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <select id="moneda-select" class="form-select" style="flex: 1; min-width: 120px;">
-            <option value="EUR">EUR (€)</option>
-            <option value="USD">USD ($)</option>
-          </select>
-          <select id="nicho-servicio" class="form-select" style="flex: 1; min-width: 180px;">
-            <option value="">Nicho de Servicio</option>
-          </select>
-          <select id="modalidad" class="form-select" style="flex: 1; min-width: 140px;">
-            <option value="M1">M1: Por Horas</option>
-            <option value="M2">M2: Por Pieza</option>
-            <option value="M3">M3: Por Expediente</option>
-            <option value="M4">M4: Por Proyecto</option>
-          </select>
-        </div>
-
-        <div id="seccion-horas" style="display: flex; gap: 12px;">
-          <input type="number" id="horasEstimadas" class="form-input" type="number" min="0" step="0.5" placeholder="Horas estimadas (mín. 3)" style="flex: 1;">
-          <input type="number" id="numero-obras" class="form-input" type="number" min="1" placeholder="Nº obras (volumen)" style="width: 120px;">
-        </div>
-
-        <div id="seccion-piezas" style="display: none;">
-          <input type="number" id="valorPiezas" class="form-input" type="number" min="0" step="1" placeholder="Nº de piezas" style="width: 120px;">
-        </div>
-      </div>
-
-      <!-- Factores -->
-      <div style="display: grid; gap: 12px; margin-bottom: 16px;">
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <select id="formalidad" class="form-select" style="flex: 1; min-width: 140px;">
-            <option value="verbal">Dictamen/Informe Verbal (x0.6)</option>
-            <option value="certificado_simple" selected>Certificado de Tasación Simple (x1.0)</option>
-            <option value="dictamen_completo">Dictamen Pericial Oficial Completo (x1.5)</option>
-            <option value="judicial">Dictamen Judicial / Testifical (x2.0)</option>
-          </select>
-          <select id="complejidad" class="form-select" style="flex: 1; min-width: 140px;">
-            <option value="contemporaneo" selected>Arte Contemporáneo / Firma Registrada (x1.0)</option>
-            <option value="vanguardia_cubana">Vanguardia Cubana / Arte Moderno (x1.3)</option>
-            <option value="manuscritos">Manuscritos y Fondos Documentales (x1.4)</option>
-            <option value="arqueologico">Bienes Arqueológicos y Subacuáticos (x1.5)</option>
-            <option value="anonimo_antiguo">Atribución Incierta / Anónimo Antiguo (x1.6)</option>
-          </select>
-          <select id="urgencia" class="form-select" style="flex: 1; min-width: 140px;">
-            <option value="estandar" selected>Estándar (10-15 días) (x1.0)</option>
-            <option value="prioritario">Prioritario (5-7 días) (x1.2)</option>
-            <option value="urgente">Urgente (48-72 horas) (x1.5)</option>
-            <option value="expres">Exprés (24 horas) (x2.0)</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Gastos -->
       <div style="background: #F8F7F4; border-radius: 6px; padding: 12px; margin-bottom: 16px;">
-        <h3 style="font-size: 13px; font-weight: 600; color: var(--color-text-main); margin-bottom: 8px;">Gastos Adicionales</h3>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
-          <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-text-main);">
-            <input type="checkbox" id="visita-local" checked>
-            Visita local (50 €)
-          </label>
-          <input type="number" id="gastos-extras" class="form-input" type="number" min="0" step="1" placeholder="Gastos extras" style="flex: 1; min-width: 120px;">
+        <h3 style="font-size: 13px; font-weight: 600; color: var(--color-text-main); margin-bottom: 8px;">Parámetros del Encargo</h3>
+        <div style="display: grid; gap: 12px;">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <select id="moneda-select" class="form-select" style="flex: 1; min-width: 120px;">
+              <option value="EUR">EUR (€)</option>
+              <option value="USD">USD ($)</option>
+            </select>
+            <select id="nicho-servicio" class="form-select" style="flex: 1; min-width: 180px;">
+              <option value="">Nicho de Servicio</option>
+            </select>
+            <select id="modalidad" class="form-select" style="flex: 1; min-width: 140px;">
+              <option value="M1">M1: Por Horas</option>
+              <option value="M2">M2: Por Pieza</option>
+              <option value="M3">M3: Por Expediente</option>
+              <option value="M4">M4: Por Proyecto</option>
+            </select>
+          </div>
+
+          <!-- Horas (M1) -->
+          <div id="seccion-horas" style="display: flex; gap: 12px;">
+            <div style="display: flex; flex-direction: column; flex: 1;">
+              <label for="horasEstimadas" class="field-label">Horas estimadas (mín. 3)</label>
+              <input type="number" id="horasEstimadas" class="form-input" min="0" step="0.5" placeholder="Ej. 8">
+            </div>
+            <div style="display: flex; flex-direction: column; flex: 1;">
+              <label for="tarifaHoraEdt" class="field-label">Tarifa/hora (€/h)</label>
+              <input type="number" id="tarifaHoraEdt" class="form-input" min="0" step="1" placeholder="125">
+            </div>
+          </div>
+
+          <!-- Piezas (M2) -->
+          <div id="seccion-piezas" style="display: none; gap: 12px;">
+            <div style="display: flex; flex-direction: column; flex: 1;">
+              <label for="numero-obras" class="field-label">Nº de obras / piezas</label>
+              <input type="number" id="numero-obras" class="form-input" min="1" placeholder="1">
+            </div>
+            <div style="display: flex; flex-direction: column; flex: 1;">
+              <label for="tarifaPiezaEdt" class="field-label">Tarifa/pieza (€)</label>
+              <input type="number" id="tarifaPiezaEdt" class="form-input" min="0" step="1" placeholder="50">
+            </div>
+          </div>
+
+          <!-- Expediente (M3) -->
+          <div id="seccion-expediente" style="display: none;">
+            <label for="tarifaExpedienteEdt" class="field-label">Tarifa expediente (€)</label>
+            <input type="number" id="tarifaExpedienteEdt" class="form-input" min="0" step="1" placeholder="1300">
+          </div>
+
+          <!-- Proyecto (M4) -->
+          <div id="seccion-proyecto" style="display: none;">
+            <div style="display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr);">
+              <div>
+                <label for="jornadasCampoEdt" class="field-label">Jornadas de campo</label>
+                <input type="number" id="jornadasCampoEdt" class="form-input" min="0" step="1" placeholder="1">
+              </div>
+              <div>
+                <label for="tarifaJornadaEdt" class="field-label">Tarifa/jornada (€)</label>
+                <input type="number" id="tarifaJornadaEdt" class="form-input" min="0" step="1" placeholder="500">
+              </div>
+              <div>
+                <label for="fichasCatalogoEdt" class="field-label">Fichas catálogo</label>
+                <input type="number" id="fichasCatalogoEdt" class="form-input" min="0" step="1" placeholder="0">
+              </div>
+              <div>
+                <label for="tarifaFichaEdt" class="field-label">Tarifa/ficha (€)</label>
+                <input type="number" id="tarifaFichaEdt" class="form-input" min="0" step="1" placeholder="50">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Factores de Ponderación -->
+      <div style="background: #F8F7F4; border-radius: 6px; padding: 12px; margin-bottom: 16px;">
+        <h3 style="font-size: 13px; font-weight: 600; color: var(--color-text-main); margin-bottom: 8px;">Factores de Ajuste (Criterio Humano)</h3>
+        <div style="display: grid; gap: 12px;">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <select id="formalidad" class="form-select" style="flex: 1; min-width: 140px;">
+              <option value="verbal">Dictamen/Informe Verbal (x0.6)</option>
+              <option value="certificado_simple" selected>Certificado de Tasación Simple (x1.0)</option>
+              <option value="dictamen_completo">Dictamen Pericial Oficial Completo (x1.5)</option>
+              <option value="judicial">Dictamen Judicial / Testifical (x2.0)</option>
+            </select>
+            <select id="complejidad" class="form-select" style="flex: 1; min-width: 140px;">
+              <option value="contemporaneo" selected>Arte Contemporáneo / Firma Registrada (x1.0)</option>
+              <option value="vanguardia_cubana">Vanguardia Cubana / Arte Moderno (x1.3)</option>
+              <option value="manuscritos">Manuscritos y Fondos Documentales (x1.4)</option>
+              <option value="arqueologico">Bienes Arqueológicos y Subacuáticos (x1.5)</option>
+              <option value="anonimo_antiguo">Atribución Incierta / Anónimo Antiguo (x1.6)</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <select id="urgencia" class="form-select" style="flex: 1; min-width: 140px;">
+              <option value="estandar" selected>Estándar (10-15 días) (x1.0)</option>
+              <option value="prioritario">Prioritario (5-7 días) (x1.2)</option>
+              <option value="urgente">Urgente (48-72 horas) (x1.5)</option>
+              <option value="expres">Exprés (24 horas) (x2.0)</option>
+            </select>
+            <!-- Volumen factor is calculated automatically from numero-obras -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Gastos y Inspección -->
+      <div style="background: #F8F7F4; border-radius: 6px; padding: 12px; margin-bottom: 16px;">
+        <h3 style="font-size: 13px; font-weight: 600; color: var(--color-text-main); margin-bottom: 8px;">Gastos Reembolsables e Inspección</h3>
+        <div style="display: grid; gap: 12px;">
+          <div>
+            <label style="font-size: 12px; color: var(--color-text-main);">Tipo de Inspección</label>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-main);">
+                <input type="radio" name="tipo-inspeccion" value="documental" checked>
+                Documental a distancia
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-main);">
+                <input type="radio" name="tipo-inspeccion" value="local_habana">
+                Local La Habana (visita fija 50 €)
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-main);">
+                <input type="radio" name="tipo-inspeccion" value="nacional">
+                Nacional (Cuba)
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-main);">
+                <input type="radio" name="tipo-inspeccion" value="internacional">
+                Internacional
+              </label>
+            </div>
+          </div>
+
+          <!-- Campos que aparecen según tipo de inspección -->
+          <div id="inspeccion-dias-estancia" style="display: none;">
+            <label for="diasEstancia" class="field-label">Días de estancia</label>
+            <input type="number" id="diasEstancia" class="form-input" min="0" step="1" placeholder="0">
+          </div>
+          <div id="inspeccion-horas-traslado" style="display: none;">
+            <label for="horasTraslado" class="field-label">Horas de traslado</label>
+            <input type="number" id="horasTraslado" class="form-input" min="0" step="1" placeholder="0">
+          </div>
+          <div id="inspeccion-pasajes" style="display: none;">
+            <label for="pasajesTransporte" class="field-label">Pasajes / Transporte (€)</label>
+            <input type="number" id="pasajesTransporte" class="form-input" min="0" step="1" placeholder="0">
+          </div>
+          <div id="inspeccion-dietas" style="display: none;">
+            <label for="dietasExtras" class="field-label">Dietas extra (€)</label>
+            <input type="number" id="dietasExtras" class="form-input" min="0" step="1" placeholder="0">
+          </div>
+
+          <!-- Otros gastos siempre visibles -->
+          <div>
+            <label for="basesDatos" class="field-label">Consultas bases de datos (€)</label>
+            <input type="number" id="basesDatos" class="form-input" min="0" step="1" placeholder="0">
+          </div>
+          <div>
+            <label for="laboratorio" class="field-label">Pruebas laboratorio (€)</label>
+            <input type="number" id="laboratorio" class="form-input" min="0" step="1" placeholder="0">
+          </div>
+          <div>
+            <label for="gastos-extras" class="field-label">Otros gastos (€)</label>
+            <input type="number" id="gastos-extras" class="form-input" min="0" step="1" placeholder="0">
+          </div>
+          <div>
+            <label for="provisionPorc" class="field-label">Provisión inicial (%)</label>
+            <input type="number" id="provisionPorc" class="form-input" min="0" max="100" step="1" placeholder="50">
+          </div>
         </div>
       </div>
 

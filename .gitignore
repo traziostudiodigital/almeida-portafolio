@@ -24,3 +24,11 @@ yarn-error.log*
 *.tmp
 *.temp
 *.bak
+
+# Word temporary files
+~$*oforma-contrato-marco.docx
+
+# Assets folders (font files for build, not tracked)
+cotizador/assets/
+fonts/
+assets/
