@@ -19,7 +19,7 @@
     }
 
     @page {
-      size: A4 portrait;
+      size: letter portrait;
       margin: 0;
     }
 
@@ -39,14 +39,14 @@
       print-color-adjust: exact;
     }
 
-    /* SHEET CONSTRAINTS (A4 Exact) */
+    /* SHEET CONSTRAINTS (Letter Exact) */
     .sheet {
-      width: 210mm;
-      height: 297mm;
-      max-height: 297mm;
+      width: 215.9mm;
+      height: 279.4mm;
+      max-height: 279.4mm;
       overflow: hidden;
-      margin: 0 auto 20px auto;
-      padding: 10mm 12mm 8mm 12mm;
+      margin: 0 auto 15px auto;
+      padding: 9mm 12mm 7mm 12mm;
       background-color: #EAE7E2;
       position: relative;
       page-break-after: always;
@@ -420,6 +420,9 @@
           <label class="check-item"><input type="checkbox"> Autenticación y dictamen de autoría</label>
           <label class="check-item"><input type="checkbox"> Donación o entrega institucional</label>
           <label class="check-item"><input type="checkbox"> Inventario y catalogación técnica (sin valor)</label>
+          <label class="check-item"><input type="checkbox"> **Calificar Daño** (peritaje de estado de conservación, alcance técnico)</label>
+          <label class="check-item"><input type="checkbox"> **Tasación por Daño** (valoración cuantitativa post-siniestro, pérdida de valor)</label>
+          <label class="check-item"><input type="checkbox"> **Tasación Hipotética** (valoración previa a siniestro, fecha histórica o escenario pasado)</label>
           <div class="check-item"><input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">Otro fin específico:</span> <input type="text" class="form-input"></div>
         </div>
       </div>
@@ -639,7 +642,7 @@
       </div>
 
       <!-- 4. VOLUME & 5. PURPOSE -->
-      <div class="question-block">
+      <div class="question-block" style="margin-bottom: 10px;">
         <div class="question-title">4. Items & 5. Primary purpose</div>
         <div class="grid-3" style="margin-bottom: 2px;">
           <label class="check-item"><input type="checkbox"> 1 single piece</label>
@@ -659,6 +662,9 @@
           <label class="check-item"><input type="checkbox"> Estate valuation / Genuine market curiosity</label>
           <label class="check-item"><input type="checkbox"> Marital settlement or property division</label>
           <label class="check-item"><input type="checkbox"> Museum donation or institutional transfer</label>
+          <label class="check-item"><input type="checkbox"> **Damage qualification** (technical condition assessment)</label>
+          <label class="check-item"><input type="checkbox"> **Damage valuation** (quantified post-loss value)</label>
+          <label class="check-item"><input type="checkbox"> **Hypothetical appraisal** (pre-loss, historical, retrospective scenario)</label>
           <div class="check-item"><input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">Other objective:</span> <input type="text" class="form-input"></div>
         </div>
       </div>

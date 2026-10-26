@@ -46,4 +46,10 @@ Cuando el usuario te asigne un fragmento de texto o un componente para revisar:
 4.  **Generar Reporte de Fallos:** Si encuentras discrepancias, escribe un reporte sucinto indicando:
     *   **Inconsistencia:** El texto que incumple la regla.
     *   **Hecho Real:** Lo que dice la base de datos estructurada.
-    *   **Propuesta de Corrección:** Una redacción sobria y alineada.
+     *   **Propuesta de Corrección:** Una redacción sobria y alineada.
+
+---
+
+## 📝 Alcance Futuro — Blog (Astro, Repo Separado)
+
+Cuando el blog en Astro esté activo (proyecto futuro, repo separado), este agente también auditará/definirá estrategia para las publicaciones del blog siguiendo exactamente las mismas reglas de **Cero Invención**, **tono pericial sobrio** y **alineación B2B** ya definidas arriba. No se requiere cambiar ninguna regla existente; solo se deja explícito que el alcance se extiende a contenido de blog cuando llegue, sin inventar detalles de cómo será ese blog todavía (no existe aún, no hay estructura que describir).

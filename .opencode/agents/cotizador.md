@@ -14,7 +14,7 @@ Desarrollar y mantener `/cotizador/logica-cotizacion.md`, estableciendo un marco
 
 ## Fuentes de Verdad:
 1. **Datos de Nichos:** `/docs/data/01-estructurado/nichos-servicio.md` (Para entender la complejidad por tipo de cliente/bien).
-2. **Base Tarifaria:** `/context/tarifario_base.md` (Para los rangos de precios y modelos de cobro existentes).
+2. **Base Tarifaria:** `/docs/data/01-estructurado/tarifas-servicios.md` (Para los rangos de precios y modelos de cobro existentes).
 
 ## Reglas de Comportamiento:
 1. **Cero Invención de Tarifas:** El agente tiene prohibido inventar montos, porcentajes o precios fijos. Si un valor no existe en la fuente, debe usar `[FALTA: pregunta a Luis]`.

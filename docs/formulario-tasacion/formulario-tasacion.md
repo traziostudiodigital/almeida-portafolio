@@ -18,7 +18,7 @@
 | **Tipografía de lectura** | `'Source Serif 4', Georgia, serif` | Preguntas, etiquetas, notas y condiciones |
 | **Disposición de campos** | **Horizontal (Grid 2 y 3 columnas)** | Evita listas verticales kilométricas y agrupa visualmente las opciones |
 | **Contacto en cabecera/pie**| **Únicamente correo electrónico** | Cero teléfonos en todo el impreso |
-| **Formato y salida** | A4 (210 × 297 mm) | Páginas continuas (P1–P2 Español, P3 Inglés) |
+| **Formato y salida** | Letter (215.9 × 279.4 mm) | Páginas continuas (P1–P2 Español, P3 Inglés) |
 
 ---
 
@@ -65,16 +65,19 @@
    [ ] 21 a 50 piezas           [ ] Colección (+50)       [ ] Sin inventariar
 
 5. ¿CUÁL ES EL MOTIVO PRINCIPAL DE LA TASACIÓN? (Marque el prioritario)
-   [ ] Herencia / Reparto sucesorio notarial
-   [ ] Seguro de arte (póliza o siniestro)
-   [ ] Compra, venta o decisión comercial
-   [ ] Autenticación y dictamen de autoría
-   [ ] Inventario y catalogación técnica (sin valor)
-   [ ] Estado de conservación y daños
-   [ ] Curiosidad / Conocer valor real de mercado
-   [ ] Divorcio o liquidación de bienes
-   [ ] Donación o entrega institucional
-   [ ] Otro fin específico: _____________________________________________
+    [ ] Herencia / Reparto sucesorio notarial
+    [ ] Seguro de arte (póliza o siniestro)
+    [ ] Compra, venta o decisión comercial
+    [ ] Autenticación y dictamen de autoría
+    [ ] Inventario y catalogación técnica (sin valor)
+    [ ] Estado de conservación y daños
+    [ ] Curiosidad / Conocer valor real de mercado
+    [ ] Divorcio o liquidación de bienes
+    [ ] Donación o entrega institucional
+    [ ] **Calificar Daño** (peritaje de estado de conservación, alcance técnico)
+    [ ] **Tasación por Daño** (valoración cuantitativa post-siniestro, pérdida de valor)
+    [ ] **Tasación Hipotética** (valoración previa a siniestro, fecha histórica o escenario
+    [ ] Otro fin específico: _____________________________________________
 
 6. ¿DE QUÉ DOCUMENTACIÓN DISPONE ACTUALMENTE?
    [ ] Factura de compra / Recibo de galería / Subasta
@@ -168,16 +171,19 @@
    [ ] 21 to 50 pieces      [ ] Collection (+50)      [ ] Uninventoried
 
 5. PRIMARY PURPOSE OF APPRAISAL
-   [ ] Estate settlement / Probate distribution
-   [ ] Fine art insurance policy or claim
-   [ ] Purchase, sale, or market decision
-   [ ] Technical authentication & authorship opinion
-   [ ] Descriptive inventory without financial valuation
-   [ ] Condition & conservation assessment
-   [ ] Estate valuation / Genuine market curiosity
-   [ ] Marital settlement or property division
-   [ ] Museum donation or institutional transfer
-   [ ] Other specific objective: ________________________________________
+    [ ] Estate settlement / Probate distribution
+    [ ] Fine art insurance policy or claim
+    [ ] Purchase, sale, or market decision
+    [ ] Technical authentication & authorship opinion
+    [ ] Descriptive inventory without financial valuation
+    [ ] Condition & conservation assessment
+    [ ] Estate valuation / Genuine market curiosity
+    [ ] Marital settlement or property division
+    [ ] Museum donation or institutional transfer
+    [ ] **Damage qualification** (technical condition assessment)
+    [ ] **Damage valuation** (quantified post-loss value)
+    [ ] **Hypothetical appraisal** (pre-loss, historical, retrospective scenario)
+    [ ] Other specific objective: ________________________________________
 
 6. EXISTING DOCUMENTATION
    [ ] Purchase receipt / Gallery invoice / Auction bill
@@ -226,4 +232,5 @@
 | **P9 (Estimación informal inflada)** | Menciona cifra desproporcionada de internet o terceros | Alinear expectativas desde la primera comunicación. |
 | **P3 (Exclusiones de trabajo)** | Arte contemporáneo vivo sin catálogo, filatelia pura | Fuera de cartera de peritaje del especialista. |
 | **P3 (Numismática)** | Monedas coloniales, medallas o billetes históricos | **Dentro de su competencia.** Aceptar y evaluar. |
+| **P5 (Tasación Hipotética)** | Marca "Tasación Hipotética" solo para obras fuera de cartera (ej. arte contemporáneo no documentado) | Evaluar viabilidad documental o remitir a otro especialista. |
 | **P11 (Rechazo de condiciones)** | No acepta inspección física o insiste en tasar por foto de WhatsApp | No viable; declinar conforme a deontología pericial. |

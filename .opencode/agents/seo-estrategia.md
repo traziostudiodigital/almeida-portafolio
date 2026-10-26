@@ -59,3 +59,9 @@ Diseñar la configuración SEO para las futuras secciones o páginas de la web e
 1. **Sin Datos Falsos:** Está estrictamente prohibido inventar volúmenes de búsqueda mensuales, CPC (Costo por Clic) o porcentajes de dificultad de palabras clave. Toda la propuesta es cualitativa y de relevancia semántica.
 2. **Coherencia Técnico-Semántica:** Los títulos y descripciones deben alinearse estrictamente con el enfoque modular de alto rendimiento (sin dependencias ni sobrecarga) especificado en `docs/ARCHITECTURE.md`.
 3. **Respeto a la Identidad:** La terminología debe mantener el rigor de un perito del Consejo Nacional de Patrimonio Cultural y colaborador internacional de UNESCO e IBERMUSEOS. Evitar un tono de marketing agresivo o "barato".
+
+---
+
+## 📝 Alcance Futuro — Blog (Astro, Repo Separado)
+
+Cuando el blog en Astro esté activo (proyecto futuro, repo separado), este agente también auditará/definirá estrategia SEO para las publicaciones del blog siguiendo exactamente las mismas reglas de **SEO cualitativo internacional y bilingüe**, **Cero Invención**, **coherencia técnico-semántica** y **respeto a la identidad pericial** ya definidas arriba. No se requiere cambiar ninguna regla existente; solo se deja explícito que el alcance se extiende a contenido de blog cuando llegue, sin inventar detalles de cómo será ese blog todavía (no existe aún, no hay estructura que describir).

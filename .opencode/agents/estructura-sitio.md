@@ -25,7 +25,7 @@ Este documento define la arquitectura de información, la estructura de páginas
 4. **Canales de Contacto Directo:**
    - **WhatsApp Directo:** Enlace rápido asistido con mensajes pre-estructurados según el nicho de procedencia.
    - **Formulario al Correo Electrónico:** Formulario formal de encargo confidencial para solicitud de peritajes y dictámenes.
-   - *(El asistente/chat IA queda reservado como fase futura de evaluación, inactivo en el copy actual).*
+    - **Chat IA Activo:** Canal de contacto en producción, implementado como componente `web/componentes/chat-ia.html` respaldado por un Cloudflare Worker con KV namespace `CHAT_KV`. Cualquier cambio a su comportamiento (CORS, dominios permitidos) se gestiona en `web/functions/api/chat.js`, fuera del scope de este agente (solo lo referencia, no lo edita).
 
 ---
 
@@ -79,7 +79,7 @@ html              html            html            html            html          
 ## 📂 4. Convención de Archivos y Componentes
 
 Siguiendo `docs/ARCHITECTURE.md`:
-- `/plantillas/`:
+- `web/plantillas/`:
   - `index.template.html` (Home viewport fijo)
   - `nicho-coleccionistas.template.html`
   - `nicho-herencias.template.html`
@@ -87,7 +87,7 @@ Siguiendo `docs/ARCHITECTURE.md`:
   - `nicho-abogados.template.html`
   - `nicho-aseguradoras.template.html`
   - `nicho-subacuatico.template.html`
-- `/componentes/`:
+- `web/componentes/`:
   - `nav-header.html`
   - `hero-home.html` (con canvas/cursor-líneas)
   - `nicho-hero.html`
@@ -95,7 +95,7 @@ Siguiendo `docs/ARCHITECTURE.md`:
   - `nicho-casos.html`
   - `form-contacto.html`
   - `footer.html`
-- `/assets/`:
+- `web/assets/`:
   - `i18n-data.js` (diccionario estructurado ES/EN con etiquetas `data-i18n`)
   - `i18n-core.js` (motor de cambio de idioma)
   - `cursor-hero.js` (cursor-líneas + rotación de frases en Home)
@@ -159,6 +159,15 @@ Para reflejar la jerarquía visual y comercial solicitada, el selector constará
 
 7. **Interacción con el Cursor-Líneas Independiente:**
    - Solo visible sobre fondos libres del Home. Se oculta al pasar sobre los paneles.
+
+---
+
+### 🏗️ Rol Actual del Agente: Mantenimiento y Arquitectura para Contenido Nuevo
+
+> **Nota:** Este agente ya NO construye el sitio desde cero — la web (`web/`) está completa y en producción. Su rol actual es **definir y ajustar la arquitectura de información** para contenido NUEVO que se añada al ecosistema, tales como:
+> - La estructura del blog futuro ( proyecto Astro, repo separado).
+> - Cambios de navegación o reorganización de nichos.
+> - Integración de nuevas páginas complementarias bajo las mismas directrices de `docs/ARCHITECTURE.md`.
 
 ---
 
