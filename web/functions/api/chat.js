@@ -6,7 +6,9 @@
 
 const ALLOWED_ORIGINS = [
   'https://almeidatasacion.com',
-  'https://www.almeidatasacion.com'
+  'https://www.almeidatasacion.com',
+  'https://almeidaarte.com',
+  'https://www.almeidaarte.com'
 ];
 
 const DAILY_CAP = 600;

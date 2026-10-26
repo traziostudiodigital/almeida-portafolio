@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrato de Gestión Técnica — Luis Manuel Almeida Luis</title>
+  <style>
+    @font-face {
+      font-family: 'Alex Brush';
+      src: url('../../fonts/AlexBrush-Regular.ttf') format('truetype');
+      font-weight: normal; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Source Serif 4';
+      src: url('../../fonts/SourceSerif4-Variable.ttf') format('truetype');
+      font-weight: 200 900; font-style: normal;
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      color: #2E3238;
+      background-color: #D5D1C9;
+      font-size: 8.5pt;
+      line-height: 1.3;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet {
+      width: 216mm;
+      height: 279mm;
+      margin: 0 auto;
+      padding: 12mm 15mm;
+      background-color: #EAE7E2;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sheet-header-bar {
+      height: 5mm;
+      background: linear-gradient(90deg, #2E3238 0%, #3a4047 100%);
+      border-radius: 1.5mm;
+      margin-bottom: 6mm;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #B08D57;
+      padding-bottom: 3mm;
+      margin-bottom: 5mm;
+    }
+    .brand-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: 24pt;
+      color: #2E3238;
+    }
+    .brand-tag {
+      font-size: 8pt;
+      color: #4A5059;
+      text-align: right;
+    }
+
+    h1 { font-size: 13pt; color: #2E3238; text-align: center; margin-bottom: 5mm; letter-spacing: 0.5px; }
+    h2 { font-size: 9.5pt; color: #2E3238; margin: 5mm 0 2.5mm 0; border-bottom: 1px dashed #B08D57; padding-bottom: 1mm; font-weight: 700; }
+
+    .row { display: flex; gap: 4mm; margin-bottom: 3.5mm; }
+    .field { flex: 1; display: flex; flex-direction: column; }
+    .label { font-size: 7pt; color: #4A5059; margin-bottom: 1mm; font-weight: 600; text-transform: uppercase; }
+    
+    input, textarea, select {
+      font-family: inherit;
+      font-size: 9pt;
+      padding: 1.5mm 2mm;
+      border: 1px solid #B08D57;
+      border-radius: 1mm;
+      background-color: rgba(255, 255, 255, 0.4);
+      color: #2E3238;
+      outline: none;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin: 4mm 0; }
+    th, td { border: 1px solid #B08D57; padding: 2mm; text-align: left; }
+    th { background-color: #B08D57; color: white; font-size: 7.5pt; text-transform: uppercase; }
+    
+    .total-box {
+      background-color: rgba(46, 50, 56, 0.05);
+      border: 1px solid #B08D57;
+      border-radius: 1.5mm;
+      padding: 4mm;
+      margin-top: 5mm;
+    }
+    .total-line { display: flex; justify-content: space-between; margin-bottom: 1.5mm; }
+    .total-line.final { border-top: 2px solid #B08D57; padding-top: 2mm; font-weight: 700; font-size: 10pt; }
+
+    .note-call {
+      background-color: rgba(176, 141, 87, 0.05);
+      border-left: 3px solid #B08D57;
+      padding: 3mm;
+      font-size: 7.5pt;
+      margin: 5mm 0;
+      text-align: justify;
+    }
+
+    .sign-block {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12mm;
+      gap: 15mm;
+    }
+    .sign-col { flex: 1; text-align: center; }
+    .sign-line { border-top: 1px solid #2E3238; width: 100%; margin: 12mm 0 2mm 0; }
+    .sign-name { font-family: 'Alex Brush', cursive; font-size: 16pt; }
+    .sign-role { font-size: 7.5pt; font-weight: 600; color: #4A5059; }
+
+    .footer {
+      position: absolute;
+      bottom: 10mm;
+      left: 15mm;
+      right: 15mm;
+      text-align: center;
+      font-size: 7pt;
+      color: #666;
+      border-top: 1px solid #ddd;
+      padding-top: 3mm;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="sheet-header-bar"></div>
+
+  <div class="header">
+    <div>
+      <div class="brand-name">Luis Manuel Almeida Luis</div>
+      <div class="brand-tag" style="text-align:left; margin-top:1mm;">Gestión Técnica y Tramitación de Autenticidad de Obras de Arte</div>
+    </div>
+    <div class="brand-tag">
+      <div>www.almeida-peritaje.com</div>
+      <div>WhatsApp: +53 52493677</div>
+    </div>
+  </div>
+
+  <h1>CONTRATO DE GESTIÓN Y LIQUIDACIÓN ECONÓMICA</h1>
+
+  <div class="row">
+    <div class="field" style="flex: 0 0 45mm;">
+      <span class="label">Nº Expediente</span>
+      <input type="text" id="expediente" placeholder="ALM-2026-001">
+    </div>
+    <div class="field">
+      <span class="label">Cliente / Solicitante</span>
+      <input type="text" id="cliente" placeholder="Nombre completo o Razón Social">
+    </div>
+    <div class="field" style="flex: 0 0 35mm;">
+      <span class="label">Fecha</span>
+      <input type="date" id="fecha">
+    </div>
+  </div>
+
+  <h2>1. OBJETO DE LA GESTIÓN</h2>
+  <div class="note-call">
+    El presente documento regula la relación profesional para la tramitación de autenticidad de la obra titulada <strong>[Título de la obra]</strong> de la autoría de <strong>[Artista]</strong>. El gestor técnico se compromete a localizar al autenticador legitimado, coordinar la presentación de la obra y gestionar la emisión del dictamen correspondiente.
+  </div>
+
+  <h2>2. LIQUIDACIÓN ECONÓMICA</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Concepto</th>
+        <th style="width: 25%; text-align: right;">Importe</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Honorarios de Gestión Técnica (Localización, coordinación y logística)</td>
+        <td style="text-align: right;"><input type="text" style="width: 100%; text-align: right;" placeholder="0.00"></td>
+      </tr>
+      <tr>
+        <td>Tarifa del Autenticador / Derecho de Emisión (Pago a terceros)</td>
+        <td style="text-align: right;"><input type="text" style="width: 100%; text-align: right;" placeholder="0.00"></td>
+      </tr>
+      <tr>
+        <td>Gastos Operativos (Transporte, fotografía, seguros, otros)</td>
+        <td style="text-align: right;"><input type="text" style="width: 100%; text-align: right;" placeholder="0.00"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="total-box">
+    <div class="total-line">
+      <span>Subtotal Gestión y Gastos</span>
+      <span>0.00</span>
+    </div>
+    <div class="total-line final">
+      <span>TOTAL A ABONAR POR EL CLIENTE</span>
+      <span>0.00</span>
+    </div>
+  </div>
+
+  <h2>3. CLÁUSULAS ÉTICAS Y CONDICIONES</h2>
+  <div style="font-size: 7.5pt; line-height: 1.4;">
+    <p>• <strong>Independencia:</strong> El gestor no percibe comisiones sobre el valor de mercado de la obra.</p>
+    <p>• <strong>Transparencia:</strong> El importe del autenticador se traslada íntegramente al beneficiario legitimado.</p>
+    <p>• <strong>Pago:</strong> La liquidación se hace efectiva tras la entrega del dictamen técnico al cliente.</p>
+  </div>
+
+  <div class="sign-block">
+    <div class="sign-col">
+      <div class="sign-line"></div>
+      <div class="sign-name">Luis Manuel Almeida Luis</div>
+      <div class="sign-role">EL GESTOR TÉCNICO</div>
+    </div>
+    <div class="sign-col">
+      <div class="sign-line"></div>
+      <div class="sign-name" id="display-cliente">[Firma Cliente]</div>
+      <div class="sign-role">EL CLIENTE / SOLICITANTE</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Este contrato es independiente del Certificado de Autenticidad. La validez del certificado no depende de los términos económicos aquí pactados.
+  </div>
+</div>
+
+</body>
+</html>

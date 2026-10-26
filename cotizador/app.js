@@ -39,6 +39,9 @@ const DEFAULT_CONFIG = {
       { id: 'manuscritos', etiqueta: 'Manuscritos y Fondos Documentables', factor: 1.4 },
       { id: 'arqueologico', etiqueta: 'Bienes Arqueológicos y Subacuáticos', factor: 1.5 },
       { id: 'anonimo_antiguo', etiqueta: 'Atribución Incierta / Anónimo Antiguo', factor: 1.6 },
+      { id: 'numismatica', etiqueta: 'Numismática y Monedas Históricas', factor: 1.25 },
+      { id: 'plateria', etiqueta: 'Orfebrería / Platería y Metalurgia Histórica', factor: 1.3 },
+      { id: 'arte_sacro', etiqueta: 'Arte Sacro e Imaginería Colonial', factor: 1.35 },
       { id: 'filmico', etiqueta: 'Patrimonio Fílmico / Cinematográfico (ICAIC)', factor: 1.35 },
       { id: 'monumental', etiqueta: 'Escultura Monumental (CODEMA)', factor: 1.4 }
     ],
@@ -101,6 +104,7 @@ const StateManager = {
   _state: {
     expediente: { codigo: '', fechaEmision: '', validezDias: 30 },
     cliente: { nombre: '', documento: '', direccion: '', contacto: '' },
+    obras: [],
     nicho: '',
     modalidad: 'M1',
     moneda: 'EUR',
@@ -154,6 +158,7 @@ const StateManager = {
     Object.assign(this._state, DEFAULT_CONFIG);
     this._state.expediente = { codigo: '', fechaEmision: '', validezDias: 30 };
     this._state.cliente = { nombre: '', documento: '', direccion: '', contacto: '' };
+    this._state.obras = [];
     this._state.nicho = '';
     this._state.modalidad = 'M1';
     this._state.moneda = config?.configuracion_economica?.moneda_defecto || 'EUR';
@@ -284,6 +289,9 @@ const DocumentEngine = {
     const calc = CalculationEngine.calcularPresupuesto();
     const simbolo = CURRENCY_SYMBOLS[StateManager._state.moneda];
 
+    document.getElementById('nicho-seleccionado').textContent = this._getTextoNicho();
+    document.getElementById('modalidad-seleccionada').textContent = this._getTextoModalidad();
+
     document.getElementById('expediente-id').textContent = StateManager._state.expediente.codigo;
     document.getElementById('meta-fecha-emision').textContent = StateManager._state.expediente.fechaEmision;
     document.getElementById('meta-moneda').textContent = `${StateManager._state.moneda} (${simbolo})`;
@@ -294,8 +302,14 @@ const DocumentEngine = {
     document.getElementById('cliente-direccion').textContent = StateManager._state.cliente.direccion || '[Dirección]';
     document.getElementById('cliente-contacto').textContent = `Correo: ${StateManager._state.cliente.contacto || config.perfil.email}`;
 
-    document.getElementById('nicho-seleccionado').textContent = this._getTextoNicho();
-    document.getElementById('modalidad-seleccionada').textContent = this._getTextoModalidad();
+    // Sincronizar cabecera de Página 2
+    const p2Exp = document.getElementById('pagina2-expediente');
+    if (p2Exp) p2Exp.textContent = StateManager._state.expediente.codigo;
+    const p2Cliente = document.getElementById('pagina2-cliente');
+    if (p2Cliente) p2Cliente.textContent = StateManager._state.cliente.nombre || '[Nombre del Cliente]';
+
+    // Generar gastos reembolsables dinámicos en Página 2
+    this._renderizarGastosPagina2(calc, simbolo);
 
     document.getElementById('tabla-honorarios-base').textContent = this.formatearMoneda(calc.honorariosBase);
     document.getElementById('tabla-factor-formalidad').textContent = `${calc.F_formalidad.toFixed(2)}x`;
@@ -320,6 +334,92 @@ const DocumentEngine = {
   _getTextoNicho() {
     const nicho = config.nichos_servicio.find(n => n.id === StateManager._state.nicho);
     return nicho?.nombre || 'Seleccionar...';
+  },
+
+  _renderizarGastosPagina2(calc, simbolo) {
+    const tbody = document.getElementById('gastos-dinamicos-pag2');
+    if (!tbody) return;
+
+    const { inspeccion } = StateManager._state;
+    const g = config.gastos_reembolsables;
+    let filasHTML = '';
+    let descripcion = '';
+    let cantidad = '';
+    let importe = 0;
+
+    // Inspección
+    const tipoInsp = inspeccion.tipo;
+    if (tipoInsp === 'local_habana') {
+      filasHTML += `
+        <tr>
+          <td><strong>Inspección Presencial Local (La Habana)</strong><br><span style="font-size:10px;color:var(--color-text-muted);font-weight:300;">Visita técnica in situ + examen organoléptico de piezas</span></td>
+          <td style="text-align:center;">1 visita fija</td>
+          <td class="td-money">${this.formatearMoneda(g.visita_local_fija)}</td>
+        </tr>`;
+      importe += g.visita_local_fija;
+    } else if (tipoInsp === 'nacional') {
+      const dietas = (inspeccion.diasEstancia || 0) * g.dieta_diaria_nacional;
+      const desplaz = (inspeccion.horasTraslado || 0) * g.hora_desplazamiento;
+      const pasajes = inspeccion.pasajes || 0;
+      const extras = inspeccion.dietasExtras || 0;
+      let totalNac = dietas + desplaz + pasajes + extras;
+      filasHTML += `
+        <tr>
+          <td><strong>Desplazamiento Nacional e Inspección In Situ</strong><br><span style="font-size:10px;color:var(--color-text-muted);font-weight:300;">Días de estancia, traslado de equipamiento y dietas de campo</span></td>
+          <td style="text-align:center;">${inspeccion.diasEstancia || 0}d / ${inspeccion.horasTraslado || 0}h</td>
+          <td class="td-money">${this.formatearMoneda(totalNac)}</td>
+        </tr>`;
+      importe += totalNac;
+    } else if (tipoInsp === 'internacional') {
+      const dietas = (inspeccion.diasEstancia || 0) * g.dieta_diaria_internacional;
+      const desplaz = (inspeccion.horasTraslado || 0) * g.hora_desplazamiento;
+      const pasajes = inspeccion.pasajes || 0;
+      const extras = inspeccion.dietasExtras || 0;
+      let totalInt = dietas + desplaz + pasajes + extras;
+      filasHTML += `
+        <tr>
+          <td><strong>Desplazamiento Internacional e Inspección In Situ</strong><br><span style="font-size:10px;color:var(--color-text-muted);font-weight:300;">Estancia, traslado, vuelos y dietas internacionales</span></td>
+          <td style="text-align:center;">${inspeccion.diasEstancia || 0}d / ${inspeccion.horasTraslado || 0}h</td>
+          <td class="td-money">${this.formatearMoneda(totalInt)}</td>
+        </tr>`;
+      importe += totalInt;
+    }
+
+    // Bases de datos
+    if ((inspeccion.basesDatos || 0) > 0) {
+      filasHTML += `
+        <tr>
+          <td><strong>Consultas en Bases de Datos Especializadas</strong><br><span style="font-size:10px;color:var(--color-text-muted);font-weight:300;">Extractos de subastas y catálogos internacionales</span></td>
+          <td style="text-align:center;">${inspeccion.basesDatos} €</td>
+          <td class="td-money">${this.formatearMoneda(inspeccion.basesDatos)}</td>
+        </tr>`;
+      importe += inspeccion.basesDatos;
+    }
+
+    // Laboratorio
+    if ((inspeccion.laboratorio || 0) > 0) {
+      filasHTML += `
+        <tr>
+          <td><strong>Pruebas de Laboratorio Externo</strong><br><span style="font-size:10px;color:var(--color-text-muted);font-weight:300;">Análisis científicos de pigmentos, fibra, datación C14</span></td>
+          <td style="text-align:center;">${this.formatearMoneda(inspeccion.laboratorio)}</td>
+          <td class="td-money">${this.formatearMoneda(inspeccion.laboratorio)}</td>
+        </tr>`;
+      importe += inspeccion.laboratorio;
+    }
+
+    // Gastos extra
+    const gastosExtras = StateManager._state.gastosExtras || 0;
+    if (gastosExtras > 0) {
+      filasHTML += `
+        <tr>
+          <td><strong>Otros Gastos de Campo</strong><br><span style="font-size:10px;color:var(--color-text-muted);font-weight:300;">Fotografía especializada, certificados, copias y gestión diversa</span></td>
+          <td style="text-align:center;">1 concepto</td>
+          <td class="td-money">${this.formatearMoneda(gastosExtras)}</td>
+        </tr>`;
+      importe += gastosExtras;
+    }
+
+    tbody.innerHTML = filasHTML;
   },
 
   _getTextoModalidad() {
@@ -453,17 +553,24 @@ const UIController = {
   actualizarVisibilidadInspeccion() {
     const tipo = document.querySelector('input[name="tipo-inspeccion"]:checked')?.value || 'documental';
     const showNacionalIntl = tipo === 'nacional' || tipo === 'internacional';
-    document.getElementById('inspeccion-dias-estancia')?.style.display = showNacionalIntl ? 'block' : 'none';
-    document.getElementById('inspeccion-horas-traslado')?.style.display = showNacionalIntl ? 'block' : 'none';
-    document.getElementById('inspeccion-pasajes')?.style.display = showNacionalIntl ? 'block' : 'none';
-    document.getElementById('inspeccion-dietas')?.style.display = showNacionalIntl ? 'block' : 'none';
-    // Local Habana shows no extra fields (just the fixed fee)
+    const elementosEscondibles = ['inspeccion-dias-estancia', 'inspeccion-horas-traslado', 'inspeccion-pasajes', 'inspeccion-dietas'];
+    elementosEscondibles.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = showNacionalIntl ? 'block' : 'none';
+    });
+    // Local Habana muestra solo la tarifa fija, sin campos extra
   },
 
   actualizarSelectNicho() {
     const nichoSelect = document.getElementById('nicho-servicio');
-    if (nichoSelect && !nichoSelect.querySelector('option[value=""]')) {
-      nichoSelect.innerHTML = '<option value="">Seleccionar nicho...</option>';
+    if (nichoSelect) {
+      nichoSelect.innerHTML = '<option value="">Seleccionar nicho...</option>' + config.nichos_servicio.map(n =>
+        `<option value="${n.id}">${n.nombre}</option>`
+      ).join('');
+      // Si ya hay un nicho seleccionado en el estado, reflejarlo en el select
+      if (StateManager._state.nicho) {
+        nichoSelect.value = StateManager._state.nicho;
+      }
     }
   },
 
@@ -511,8 +618,9 @@ function leerDatosFormulario() {
     },
     provisionPorc: parseFloat(document.getElementById('provisionPorc')?.value) || 50,
     gastosExtras: parseFloat(document.getElementById('gastos-extras')?.value) || 0,
-    notasParticulares: (document.getElementById('notas-particulares')?.value || '')
-      .split('\n').map(n => n.trim()).filter(n => n.length > 0)
+     notasParticulares: (document.getElementById('notas-particulares')?.value || '')
+      .split('\n').map(n => n.trim()).filter(n => n.length > 0),
+    obras: StateManager.leerObrasFormulario()
   });
 
   if (!StateManager._state.expediente.codigo) {
@@ -530,6 +638,14 @@ function inicializarFormularioDesdeInput() {
   if (elDir) elDir.value = '';
   const elContacto = document.getElementById('cliente-contacto-input');
   if (elContacto) elContacto.value = '';
+  // Limpiar catálogo de obras
+  const container = document.getElementById('catalogo-obras-container');
+  if (container) {
+    const firstRow = container.querySelector('.obra-row');
+    if (firstRow) {
+      container.innerHTML = firstRow.outerHTML;
+    }
+  }
   const elHoras = document.getElementById('horasEstimadas');
   if (elHoras) elHoras.value = '';
   const elObras = document.getElementById('numero-obras');
@@ -681,6 +797,12 @@ function inicializarEventos() {
     document.getElementById('cliente-direccion-input')?.addEventListener('input', () => UIController.actualizarTodo());
     document.getElementById('cliente-contacto-input')?.addEventListener('input', () => UIController.actualizarTodo());
 
+    // Evento de delegación para inputs dinámicos del catálogo de obras
+    const obraContainer = document.getElementById('catalogo-obras-container');
+    if (obraContainer) {
+      obraContainer.addEventListener('input', () => UIController.actualizarTodo());
+    }
+
     // Initialize visibility of inspection-dependent fields
     UIController.actualizarVisibilidadInspeccion();
 }
@@ -697,4 +819,74 @@ window.cotizadorApp = {
   generarDocumento: () => { leerDatosFormulario(); DocumentEngine.generarDocumento(); },
   mostrarDocumento,
   reiniciar: () => { StateManager.reset(); inicializarFormularioDesdeInput(); UIController.actualizarTodo(); }
+};
+
+// ======================== MÓDULO DE OBRAS DINÁMICAS ========================
+function agregarObra() {
+  const container = document.getElementById('catalogo-obras-container');
+  const newRow = document.createElement('div');
+  newRow.className = 'obra-row';
+  newRow.style.display = 'grid';
+  newRow.style.gridTemplateColumns = '2fr 1fr 1fr';
+  newRow.style.gap = '8px';
+  newRow.style.alignItems = 'end';
+  newRow.innerHTML = `
+    <div><input type="text" class="form-input obra-descripcion" placeholder="Ej.: Oleo sobre lienzo &quot;Paisaje&quot;"></div>
+    <div><input type="text" class="form-input obra-autor" placeholder="Ej.: Anónimo, siglo XIX"></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;">
+      <label class="field-label" style="opacity:0;">-</label>
+      <button type="button" class="btn-action btn-secondary" onclick="eliminarObra(this)" style="padding:4px 10px;font-size:11px;">✕</button>
+    </div>
+  `;
+  container.appendChild(newRow);
+  UIController.actualizarTodo();
+}
+
+function eliminarObra(btn) {
+  const row = btn.closest('.obra-row');
+  if (row) row.remove();
+  UIController.actualizarTodo();
+}
+
+StateManager.leerObrasFormulario = function() {
+  const rows = document.querySelectorAll('.obra-row');
+  const obras = [];
+  rows.forEach(row => {
+    const desc = row.querySelector('.obra-descripcion')?.value?.trim() || '';
+    const autor = row.querySelector('.obra-autor')?.value?.trim() || '';
+    if (desc || autor) {
+      obras.push({ descripcion: desc, autor: autor });
+    }
+  });
+  return obras;
+};
+
+// ======================== RENDERIZAR CATÁLOGO EN PDF ========================
+DocumentEngine.renderizarTablaObras = function() {
+  const tbody = document.getElementById('tabla-bienes-body');
+  if (!tbody) return;
+
+  const obras = StateManager._state.obras;
+  if (obras.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="font-size:11px;color:var(--color-text-muted);">Sin obras registradas — complete el catálogo en el formulario.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = obras.map((obra, i) => `
+    <tr>
+      <td class="td-num">${i + 1}</td>
+      <td><strong>${escapeHtml(obra.descripcion || 'Sin descripción')}</strong></td>
+      <td>${escapeHtml(obra.autor || 'Sin autor')}</td>
+      <td style="font-size:10px;color:var(--color-text-muted);">Ver inspección</td>
+      <td style="font-size:10px;">Ver Hoja de Encargo</td>
+    </tr>
+  `).join('');
+};
+
+// Llamar al renderizar la tabla de obras al generar el documento
+const _originalGenerarDocumento = DocumentEngine.generarDocumento;
+DocumentEngine.generarDocumento = function() {
+  leerDatosFormulario();
+  this.renderizarTablaObras();
+  _originalGenerarDocumento.call(this);
 };

@@ -5,7 +5,7 @@ a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[('cotizador', 'cotizador')],
+    datas=[('../', 'cotizador')],
     hiddenimports=['bottle', 'webview'],
     hookspath=[],
     hooksconfig={},

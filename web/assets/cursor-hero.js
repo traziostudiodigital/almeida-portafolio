@@ -12,6 +12,9 @@
   let ctx = null;
   let container = null;
   let cachedRect = null;
+  let cachedDpr = 1;
+  let cachedWidth = 0;
+  let cachedHeight = 0;
 
   let animationFrameId = null;
   let isLoopRunning = false;
@@ -27,7 +30,8 @@
     lagH: 0.045,       // suavizado línea horizontal
     lagV: 0.03,        // suavizado línea vertical
     settleThreshold: 0.08, // tolerancia de reposo en px
-    desktopBreakpoint: 768
+    desktopBreakpoint: 768,
+    maxDpr: 2          // tope máximo de densidad de píxeles para evitar buffers gigantes
   };
 
   function hasFinePointer() {
@@ -48,6 +52,8 @@
     }
     if (container) {
       cachedRect = container.getBoundingClientRect();
+      cachedWidth = cachedRect.width;
+      cachedHeight = cachedRect.height;
     }
   }
 
@@ -93,13 +99,15 @@
     if (!canvas || !container) return;
     const rect = cachedRect || container.getBoundingClientRect();
     cachedRect = rect;
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
+    cachedWidth = rect.width;
+    cachedHeight = rect.height;
+    cachedDpr = Math.min(window.devicePixelRatio || 1, CONFIG.maxDpr);
+    canvas.width = Math.round(rect.width * cachedDpr);
+    canvas.height = Math.round(rect.height * cachedDpr);
     canvas.style.width = rect.width + 'px';
     canvas.style.height = rect.height + 'px';
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.scale(dpr, dpr);
+    ctx.scale(cachedDpr, cachedDpr);
 
     if (mousePos.x === -9999) {
       linePos.x = rect.width / 2;
@@ -111,7 +119,6 @@
 
   function onMouseMove(e) {
     if (!isDesktop) return;
-    if (!cachedRect) updateRect();
     if (!cachedRect) return;
 
     mousePos.x = e.clientX - cachedRect.left;
@@ -122,9 +129,9 @@
 
   function drawCross() {
     if (!canvas || !ctx) return false;
-    const dpr = window.devicePixelRatio || 1;
-    const width = canvas.width / dpr;
-    const height = canvas.height / dpr;
+    const dpr = cachedDpr;
+    const width = cachedWidth;
+    const height = cachedHeight;
 
     const dx = mousePos.x - linePos.x;
     const dy = mousePos.y - linePos.y;
@@ -205,7 +212,7 @@
     isLoopRunning = false;
     document.removeEventListener('mousemove', onMouseMove);
     if (ctx && canvas) {
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = cachedDpr;
       ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
     }
   }

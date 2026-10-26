@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificado de Autenticidad — Gestionado por Luis Manuel Almeida Luis</title>
+  <style>
+    @font-face {
+      font-family: 'Alex Brush';
+      src: url('../../fonts/AlexBrush-Regular.ttf') format('truetype');
+      font-weight: normal; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Source Serif 4';
+      src: url('../../fonts/SourceSerif4-Variable.ttf') format('truetype');
+      font-weight: 200 900; font-style: normal;
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      color: #2E3238;
+      background-color: #D5D1C9;
+      font-size: 8.5pt;
+      line-height: 1.25;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet {
+      width: 216mm;
+      height: 279mm;
+      margin: 0 auto;
+      padding: 12mm 15mm;
+      background-color: #EAE7E2;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sheet-header-bar {
+      height: 5mm;
+      background: linear-gradient(90deg, #2E3238 0%, #3a4047 100%);
+      border-radius: 1.5mm;
+      margin-bottom: 6mm;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #B08D57;
+      padding-bottom: 3mm;
+      margin-bottom: 5mm;
+    }
+    .brand-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: 24pt;
+      color: #2E3238;
+    }
+    .brand-tag {
+      font-size: 8pt;
+      color: #4A5059;
+      text-align: right;
+    }
+
+    h1 { font-size: 14pt; color: #2E3238; text-align: center; margin-bottom: 4mm; letter-spacing: 1px; }
+    h2 { font-size: 9.5pt; color: #2E3238; margin: 4mm 0 2mm 0; border-bottom: 1px dashed #B08D57; padding-bottom: 1mm; font-weight: 700; }
+
+    .row { display: flex; gap: 4mm; margin-bottom: 3mm; }
+    .field { flex: 1; display: flex; flex-direction: column; }
+    .label { font-size: 7pt; color: #4A5059; margin-bottom: 1mm; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    input, textarea, select {
+      font-family: inherit;
+      font-size: 9pt;
+      padding: 1.5mm 2mm;
+      border: 1px solid #B08D57;
+      border-radius: 1mm;
+      background-color: rgba(255, 255, 255, 0.4);
+      color: #2E3238;
+      outline: none;
+    }
+    
+    .note-call {
+      background-color: rgba(176, 141, 87, 0.05);
+      border-left: 3px solid #B08D57;
+      padding: 3mm;
+      font-size: 7.5pt;
+      color: #2E3238;
+      margin: 4mm 0;
+      line-height: 1.4;
+      text-align: justify;
+    }
+
+    .sign-block {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10mm;
+      gap: 10mm;
+    }
+    .sign-col {
+      flex: 1;
+      text-align: center;
+    }
+    .sign-line { border-top: 1px solid #2E3238; width: 100%; margin: 12mm 0 2mm 0; }
+    .sign-name { font-family: 'Alex Brush', cursive; font-size: 16pt; color: #2E3238; }
+    .sign-role { font-size: 7.5pt; color: #4A5059; font-weight: 600; }
+
+    .footer {
+      position: absolute;
+      bottom: 10mm;
+      left: 15mm;
+      right: 15mm;
+      text-align: center;
+      font-size: 7pt;
+      color: #666;
+      border-top: 1px solid #ddd;
+      padding-top: 3mm;
+    }
+
+    @media print {
+      body { background-color: #fff; }
+      .sheet { margin: 0; box-shadow: none; background-color: #fff; }
+      input, textarea, select { border: 1px solid #B08D57 !important; background: transparent !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="sheet-header-bar"></div>
+
+  <div class="header">
+    <div>
+      <div class="brand-name">Luis Manuel Almeida Luis</div>
+      <div class="brand-tag" style="text-align:left; margin-top:1mm;">Gestión Técnica y Tramitación de Autenticidad de Obras de Arte</div>
+    </div>
+    <div class="brand-tag">
+      <div>www.almeida-peritaje.com</div>
+      <div>WhatsApp: +53 52493677</div>
+    </div>
+  </div>
+
+  <h1>CERTIFICADO DE AUTENTICIDAD</h1>
+
+  <div class="row">
+    <div class="field" style="flex: 0 0 40mm;">
+      <span class="label">Nº Expediente</span>
+      <input type="text" id="expediente" placeholder="ALM-2026-001">
+    </div>
+    <div class="field">
+      <span class="label">Propietario / Poseedor actual</span>
+      <input type="text" id="propietario" placeholder="Nombre completo">
+    </div>
+    <div class="field" style="flex: 0 0 35mm;">
+      <span class="label">Fecha</span>
+      <input type="date" id="fecha">
+    </div>
+  </div>
+
+  <h2>1. DESCRIPCIÓN TÉCNICA DE LA OBRA</h2>
+  <div class="row">
+    <div class="field" style="flex: 2;">
+      <span class="label">Artista / Autor</span>
+      <input type="text" id="artista" placeholder="Nombre del artista">
+    </div>
+    <div class="field">
+      <span class="label">Título</span>
+      <input type="text" id="titulo" placeholder="Título de la obra">
+    </div>
+    <div class="field" style="flex: 0 0 20mm;">
+      <span class="label">Año</span>
+      <input type="text" id="anio" placeholder="19XX">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <span class="label">Técnica y Soporte</span>
+      <input type="text" id="tecnica" placeholder="Óleo sobre lienzo, mixta, etc.">
+    </div>
+    <div class="field" style="flex: 0 0 40mm;">
+      <span class="label">Dimensiones (cm)</span>
+      <input type="text" id="dimensiones" placeholder="Alto x Ancho">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <span class="label">Firma y Marcaje</span>
+      <input type="text" id="firma" placeholder="Ubicación y descripción de la firma">
+    </div>
+  </div>
+
+  <h2>2. DICTAMEN DE AUTENTICIDAD</h2>
+  <div class="row">
+    <div class="field">
+      <span class="label">Autenticador / Representante</span>
+      <input type="text" id="auth-nombre" placeholder="Nombre de la persona o institución que legaliza">
+    </div>
+    <div class="field" style="flex: 0 0 50mm;">
+      <span class="label">Vínculo con el Autor</span>
+      <input type="text" id="auth-vinculo" placeholder="Heredero, Fundación, Experto...">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <span class="label">Declaración de Autenticidad</span>
+      <textarea id="dictamen" rows="3" placeholder="El autenticador certifica que la obra descrita es una pieza original y auténtica de la autoría de..."></textarea>
+    </div>
+  </div>
+
+  <div class="note-call">
+    <strong>DECLARACIÓN:</strong> Los firmantes dan fe de que la información técnica y el dictamen aquí expresados son veraces. Este documento certifica la originalidad de la obra basada en el juicio del autenticador legitimado. La gestión técnica del expediente ha sido coordinada por Luis Manuel Almeida Luis para garantizar la trazabilidad del proceso.
+  </div>
+
+  <div class="sign-block">
+    <div class="sign-col">
+      <div class="sign-line"></div>
+      <div class="sign-name" id="display-auth">[Firma Autenticador]</div>
+      <div class="sign-role">EL AUTENTICADOR / REPRESENTANTE</div>
+    </div>
+    <div class="sign-col">
+      <div class="sign-line"></div>
+      <div class="sign-name" id="display-propietario">[Firma Propietario]</div>
+      <div class="sign-role">EL PROPIETARIO / POSEEDOR</div>
+    </div>
+  </div>
+
+  <div class="sign-block" style="margin-top: 8mm; justify-content: center;">
+    <div class="sign-col" style="max-width: 80mm;">
+      <div class="sign-line"></div>
+      <div class="sign-name">Luis Manuel Almeida Luis</div>
+      <div class="sign-role">GESTOR TÉCNICO Y TRAMITADOR</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Este documento es un certificado técnico de autenticidad. No constituye una tasación comercial ni un título de propiedad. 
+    Emitido bajo principios de ética profesional y transparencia en la gestión de arte.
+  </div>
+</div>
+
+</body>
+</html>

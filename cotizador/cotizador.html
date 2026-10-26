@@ -807,8 +807,8 @@
             <span class="perito-name" style="font-size: 13px;">Luis Manuel Almeida Luis — Peritaje y Tasación</span>
           </div>
           <div style="text-align: right; font-size: 10.5px; color: var(--color-text-muted);">
-            <div>Expediente: <strong>EXP-2026-0428</strong></div>
-            <div>Cliente: <strong>Bufete Jurídico D. Roberto Hernández</strong></div>
+            <div>Expediente: <strong id="pagina2-expediente">EXP-2026-0428</strong></div>
+            <div>Cliente: <strong id="pagina2-cliente">Bufete Jurídico D. Roberto Hernández</strong></div>
           </div>
         </header>
 
@@ -858,28 +858,15 @@
                 <td class="td-money" style="color: var(--color-text-main);">1.450,00 €</td>
               </tr>
 
-              <!-- BLOQUE B: GASTOS REEMBOLSABLES -->
+              <!-- BLOQUE B: GASTOS REEMBOLSABLES DINÁMICOS -->
               <tr style="background-color: #FAF8F5;">
                 <td colspan="3" style="font-weight: 700; color: var(--color-accent-gold-dark); text-transform: uppercase;">
                   B. Gastos Operativos Reembolsables (A Coste Justificado)
                 </td>
               </tr>
-              <tr>
-                <td>
-                  <strong>Inspección Presencial y Desplazamiento Técnico Local</strong><br>
-                  <span style="font-size: 10px; color: var(--color-text-muted); font-weight: 300;">Visita in situ de examen de piezas + traslado de equipamiento óptico</span>
-                </td>
-                <td style="text-align: center;">1 Visita Fija</td>
-                <td class="td-money">50,00 €</td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Consultas Especializadas en Bases de Datos Internacionales</strong><br>
-                  <span style="font-size: 10px; color: var(--color-text-muted); font-weight: 300;">Extractos de remate histórico de subastas para Vanguardia y Manuscritos</span>
-                </td>
-                <td style="text-align: center;">3 Extractos</td>
-                <td class="td-money">60,00 €</td>
-              </tr>
+              <tbody id="gastos-dinamicos-pag2">
+                <!-- Filas dinámicas generadas por app.js -->
+              </tbody>
               <tr class="row-subtotal">
                 <td colspan="2" style="text-align: right;">SUBTOTAL GASTOS REEMBOLSABLES ESTIMADOS:</td>
                 <td class="td-money" id="tabla-gastos-reembolsables" style="color: var(--color-text-main);">110,00 €</td>
@@ -1053,6 +1040,27 @@
         </div>
       </div>
 
+      <!-- Catálogo de Obras Dinámico -->
+      <div style="background: #F8F7F4; border-radius: 6px; padding: 12px; margin-bottom: 16px;">
+        <h3 style="font-size: 13px; font-weight: 600; color: var(--color-text-main); margin-bottom: 8px;">Catálogo de Obras del Encargo</h3>
+        <div id="catalogo-obras-container" style="display: grid; gap: 8px;">
+          <div class="obra-row" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; align-items: end;">
+            <div>
+              <label class="field-label">Descripción / Título</label>
+              <input type="text" class="form-input obra-descripcion" placeholder="Ej.: Oleo sobre lienzo &quot;Paisaje&quot;">
+            </div>
+            <div>
+              <label class="field-label">Autor / Época</label>
+              <input type="text" class="form-input obra-autor" placeholder="Ej.: Anónimo, siglo XIX">
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-end;">
+              <label class="field-label" style="opacity: 0;">Acción</label>
+              <button type="button" class="btn-action btn-secondary" onclick="agregarObra()" style="padding: 4px 10px; font-size: 11px;">+ Añadir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Factores de Ponderación -->
       <div style="background: #F8F7F4; border-radius: 6px; padding: 12px; margin-bottom: 16px;">
         <h3 style="font-size: 13px; font-weight: 600; color: var(--color-text-main); margin-bottom: 8px;">Factores de Ajuste (Criterio Humano)</h3>
@@ -1070,6 +1078,9 @@
               <option value="manuscritos">Manuscritos y Fondos Documentales (x1.4)</option>
               <option value="arqueologico">Bienes Arqueológicos y Subacuáticos (x1.5)</option>
               <option value="anonimo_antiguo">Atribución Incierta / Anónimo Antiguo (x1.6)</option>
+              <option value="numismatica">Numismática y Monedas Históricas (x1.25)</option>
+              <option value="plateria">Orfebrería / Platería Histórica (x1.3)</option>
+              <option value="arte_sacro">Arte Sacro e Imaginería Colonial (x1.35)</option>
             </select>
           </div>
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">

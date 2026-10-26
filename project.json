@@ -1,0 +1,22 @@
+{
+  "proyectos": {
+    "web": {
+      "scope": "web/",
+      "tipo": "cloudflare-pages",
+      "build": "node web/compilar.js",
+      "descripcion": "Landing pública, se toca poco, requiere QA crítico antes de deploy"
+    },
+    "cotizador": {
+      "scope": "cotizador/",
+      "tipo": "offline-exe",
+      "build": null,
+      "descripcion": "App standalone, no se despliega con la web, ya optimizado, NO tocar su patrón"
+    },
+    "scripts": {
+      "scope": "scripts/",
+      "tipo": "python-utilities",
+      "build": null,
+      "descripcion": "Scripts PDF/Word independientes de Node"
+    }
+  }
+}

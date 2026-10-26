@@ -1,4 +1,4 @@
-# robots.txt para https://almeidatasacion.com
+# robots.txt para https://almeidaarte.com
 User-agent: *
 Allow: /
 Disallow: /404.html
@@ -6,4 +6,4 @@ Disallow: /gracias.html
 Disallow: /aviso-legal.html
 Disallow: /privacidad.html
 
-Sitemap: https://almeidatasacion.com/sitemap.xml
+Sitemap: https://almeidaarte.com/sitemap.xml

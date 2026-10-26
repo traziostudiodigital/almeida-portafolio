@@ -81,6 +81,21 @@
         "factor": 1.6
       },
       {
+        "id": "numismatica",
+        "etiqueta": "Numismática y Monedas Históricas",
+        "factor": 1.25
+      },
+      {
+        "id": "plateria",
+        "etiqueta": "Orfebrería / Platería y Metalurgia Histórica",
+        "factor": 1.3
+      },
+      {
+        "id": "arte_sacro",
+        "etiqueta": "Arte Sacro e Imaginería Colonial",
+        "factor": 1.35
+      },
+      {
         "id": "filmico",
         "etiqueta": "Patrimonio Fílmico / Cinematográfico (ICAIC)",
         "factor": 1.35

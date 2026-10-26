@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Tasación y Encargo Pericial — Luis Manuel Almeida Luis</title>
+  <style>
+    @font-face {
+      font-family: 'Alex Brush';
+      src: url('../../fonts/AlexBrush-Regular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Source Serif 4';
+      src: url('../../fonts/SourceSerif4-Variable.ttf') format('truetype');
+      font-weight: 200 900;
+      font-style: normal;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      color: #2E3238;
+      background-color: #D5D1C9;
+      font-size: 8.2pt;
+      line-height: 1.22;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* SHEET CONSTRAINTS (A4 Exact) */
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      overflow: hidden;
+      margin: 0 auto 20px auto;
+      padding: 10mm 12mm 8mm 12mm;
+      background-color: #EAE7E2;
+      position: relative;
+      page-break-after: always;
+      page-break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    @media print {
+      body {
+        background-color: #EAE7E2;
+      }
+      .sheet {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+
+    /* Subtle paper texture simulation */
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: radial-gradient(#2E3238 0.75px, transparent 0.75px);
+      background-size: 6px 6px;
+    }
+
+    /* HEADER */
+    .header-box {
+      border: 1px solid #B08D57;
+      background-color: rgba(255, 255, 255, 0.5);
+      padding: 5px 10px;
+      text-align: center;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .header-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: 24pt;
+      color: #2E3238;
+      line-height: 0.9;
+      margin-bottom: 2px;
+    }
+    .header-subtitle {
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #B08D57;
+      margin-bottom: 1px;
+    }
+    .header-desc {
+      font-size: 7.2pt;
+      font-style: italic;
+      color: #4A5059;
+    }
+    .header-contact {
+      font-size: 7.2pt;
+      margin-top: 2px;
+      font-weight: 600;
+      color: #2E3238;
+    }
+
+    .doc-banner {
+      background-color: #2E3238;
+      color: #EAE7E2;
+      text-align: center;
+      padding: 3px 6px;
+      margin-bottom: 6px;
+    }
+    .doc-banner h1 {
+      font-size: 8.2pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .doc-banner p {
+      font-size: 6.2pt;
+      opacity: 0.88;
+      letter-spacing: 0.02em;
+    }
+
+    /* CONTENT FLOW & BLOCKS */
+    .content-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .question-block {
+      border-top: 1px solid rgba(176, 141, 87, 0.45);
+      padding-top: 3px;
+    }
+    .question-title {
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #2E3238;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .question-title span.hint {
+      font-size: 6.2pt;
+      font-weight: normal;
+      font-style: italic;
+      color: #B08D57;
+      text-transform: none;
+    }
+
+    /* GRIDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2px 8px;
+    }
+
+    /* CHECKBOX ITEM WITH INPUT */
+    .check-item {
+      display: flex;
+      align-items: center;
+      font-size: 7pt;
+      color: #2E3238;
+      min-height: 13px;
+    }
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 10px;
+      height: 10px;
+      border: 1px solid #B08D57;
+      margin-right: 4px;
+      flex-shrink: 0;
+      background-color: #FAF8F5;
+      cursor: pointer;
+      position: relative;
+    }
+    .check-item input[type="checkbox"]:checked {
+      background-color: #B08D57;
+    }
+    .check-item input[type="checkbox"]:checked::after {
+      content: '✓';
+      position: absolute;
+      color: #FFF;
+      font-size: 8px;
+      top: -2px;
+      left: 1px;
+      font-weight: bold;
+    }
+
+    /* FIELDS & TEXT INPUTS */
+    .fields-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .field-group {
+      display: flex;
+      align-items: center;
+      font-size: 7pt;
+      flex: 1;
+    }
+    .field-label {
+      font-weight: 600;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .form-input {
+      border: none;
+      border-bottom: 1px dotted #B08D57;
+      background: transparent;
+      font-family: inherit;
+      font-size: 7.2pt;
+      color: #2E3238;
+      outline: none;
+      width: 100%;
+      padding: 0 2px;
+    }
+
+    .write-area {
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .write-line-input {
+      border: none;
+      border-bottom: 1px dotted rgba(176, 141, 87, 0.7);
+      background: transparent;
+      font-family: inherit;
+      font-size: 7.2pt;
+      color: #2E3238;
+      outline: none;
+      width: 100%;
+      height: 12px;
+    }
+
+    /* TERMS BOX */
+    .terms-box {
+      border: 1px solid rgba(176, 141, 87, 0.6);
+      background-color: rgba(255, 255, 255, 0.4);
+      padding: 5px 7px;
+      margin-top: 3px;
+    }
+    .terms-title {
+      font-size: 6.8pt;
+      font-weight: 700;
+      color: #2E3238;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+    .terms-item {
+      display: flex;
+      align-items: flex-start;
+      font-size: 6.3pt;
+      line-height: 1.2;
+      margin-bottom: 3px;
+      color: #383D44;
+    }
+    .terms-item input[type="checkbox"] {
+      margin-top: 1px;
+      margin-right: 5px;
+    }
+
+    /* FOOTER */
+    .sheet-footer {
+      border-top: 1px solid rgba(176, 141, 87, 0.5);
+      padding-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6.2pt;
+      color: #7A8089;
+      margin-top: 3px;
+    }
+    .sheet-footer strong {
+      color: #B08D57;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- PÁGINA 1 — ESPAÑOL -->
+  <!-- ========================================== -->
+  <div class="sheet">
+    <div>
+      <div class="header-box">
+        <div class="header-name">Luis Manuel Almeida Luis</div>
+        <div class="header-subtitle">Tasador de Arte & Especialista en Patrimonio Cultural</div>
+        <div class="header-desc">Dictámenes Periciales, Catalogación y Valoración Económica · La Habana, Cuba</div>
+        <div class="header-contact">Contacto único oficial: <strong>luisluisalmeida58@gmail.com</strong></div>
+      </div>
+
+      <div class="doc-banner">
+        <h1>Formulario de Tasación y Encargo Pericial</h1>
+        <p>Documento Confidencial de Evaluación Preliminar · Completar a mano o digitalmente · Envío por correo</p>
+      </div>
+    </div>
+
+    <div class="content-flow">
+      <!-- 1. QUIÉN SOLICITA -->
+      <div class="question-block" style="border-top: none; padding-top: 0;">
+        <div class="question-title">1. ¿Quién solicita la tasación? <span class="hint">(Marque lo que corresponda)</span></div>
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> Propietario / Heredero</label>
+          <label class="check-item"><input type="checkbox"> Coleccionista / Inversionista</label>
+          <label class="check-item"><input type="checkbox"> Abogado / Notario / Albacea</label>
+          <label class="check-item"><input type="checkbox"> Entidad / Museo / Iglesia</label>
+          <label class="check-item"><input type="checkbox"> Aseguradora / Broker</label>
+          <div class="check-item" style="display:flex; flex:1;">
+            <input type="checkbox"> <span style="margin-right:3px;">Otro:</span>
+            <input type="text" class="form-input">
+          </div>
+        </div>
+        <div class="fields-row" style="margin-top: 3px;">
+          <div class="field-group" style="flex: 2;">
+            <span class="field-label">Nombre completo o Razón social:</span>
+            <input type="text" class="form-input">
+          </div>
+          <div class="field-group" style="flex: 1.2;">
+            <span class="field-label">País de residencia:</span>
+            <label class="check-item" style="margin-right: 6px;"><input type="checkbox"> Cuba</label>
+            <label class="check-item"><input type="checkbox"> Fuera de Cuba</label>
+          </div>
+        </div>
+        <div class="fields-row">
+          <div class="field-group" style="flex: 1.6;">
+            <span class="field-label">Correo electrónico de contacto:</span>
+            <input type="text" class="form-input">
+          </div>
+          <div class="field-group" style="flex: 1.4;">
+            <span class="field-label">¿Actúa por un tercero?</span>
+            <label class="check-item" style="margin-right: 5px;"><input type="checkbox"> No</label>
+            <label class="check-item"><input type="checkbox"> Sí → Titular: <input type="text" class="form-input" style="width: 60px;"></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. DÓNDE ESTÁN LOS BIENES -->
+      <div class="question-block">
+        <div class="question-title">2. ¿Dónde se encuentran los bienes físicamente? <span class="hint">(Requerido para inspección)</span></div>
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> Domicilio / Oficina particular (accesible)</label>
+          <label class="check-item"><input type="checkbox"> Museo / Galería / Espacio institucional</label>
+          <div class="check-item"><input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">En otra provincia de Cuba:</span> <input type="text" class="form-input"></div>
+          <div class="check-item"><input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">Fuera de Cuba (País/Ciudad):</span> <input type="text" class="form-input"></div>
+          <label class="check-item"><input type="checkbox"> En depósito judicial / aduana / trámite</label>
+          <label class="check-item"><input type="checkbox"> En varias ubicaciones / Disperso / No localizado</label>
+        </div>
+      </div>
+
+      <!-- 3. QUÉ TIPO DE BIEN/ES SON -->
+      <div class="question-block">
+        <div class="question-title">3. ¿Qué tipo de bien o bienes desea valorar? <span class="hint">(Marque todos los que apliquen)</span></div>
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> Pintura (óleo, acrílico, lienzo)</label>
+          <label class="check-item"><input type="checkbox"> Documentos / Libros / Archivo</label>
+          <label class="check-item"><input type="checkbox"> Escultura / Talla / Bronce</label>
+          <label class="check-item"><input type="checkbox"> Muebles / Artes Decorativas</label>
+          <label class="check-item"><input type="checkbox"> Dibujo / Grabado / Acuarela</label>
+          <label class="check-item"><input type="checkbox"> Orfebrería / Platería / Joyería</label>
+          <label class="check-item"><input type="checkbox"> Arte Sacro / Religioso</label>
+          <label class="check-item"><input type="checkbox"> Numismática (monedas, medallas)</label>
+          <label class="check-item"><input type="checkbox"> Fotografía histórica</label>
+          <label class="check-item"><input type="checkbox"> Textil / Tapices patrimoniales</label>
+          <label class="check-item"><input type="checkbox"> Arqueológico / Etnográfico</label>
+          <div class="check-item"><input type="checkbox"> <span style="margin-right:2px;">Otro:</span> <input type="text" class="form-input"></div>
+        </div>
+      </div>
+
+      <!-- 4. VOLUMEN O CANTIDAD -->
+      <div class="question-block">
+        <div class="question-title">4. Volumen o cantidad aproximada</div>
+        <div class="grid-3">
+          <label class="check-item"><input type="checkbox"> 1 obra única</label>
+          <label class="check-item"><input type="checkbox"> 2 a 5 piezas</label>
+          <label class="check-item"><input type="checkbox"> 6 a 20 piezas</label>
+          <label class="check-item"><input type="checkbox"> 21 a 50 piezas</label>
+          <label class="check-item"><input type="checkbox"> Colección (+50)</label>
+          <label class="check-item"><input type="checkbox"> Sin inventariar</label>
+        </div>
+      </div>
+
+      <!-- 5. MOTIVO PRINCIPAL -->
+      <div class="question-block">
+        <div class="question-title">5. ¿Cuál es el motivo principal de la tasación? <span class="hint">(Marque el prioritario)</span></div>
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> Herencia / Reparto sucesorio notarial</label>
+          <label class="check-item"><input type="checkbox"> Estado de conservación y daños</label>
+          <label class="check-item"><input type="checkbox"> Seguro de arte (póliza o siniestro)</label>
+          <label class="check-item"><input type="checkbox"> Curiosidad / Conocer valor real de mercado</label>
+          <label class="check-item"><input type="checkbox"> Compra, venta o decisión comercial</label>
+          <label class="check-item"><input type="checkbox"> Divorcio o liquidación de bienes</label>
+          <label class="check-item"><input type="checkbox"> Autenticación y dictamen de autoría</label>
+          <label class="check-item"><input type="checkbox"> Donación o entrega institucional</label>
+          <label class="check-item"><input type="checkbox"> Inventario y catalogación técnica (sin valor)</label>
+          <div class="check-item"><input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">Otro fin específico:</span> <input type="text" class="form-input"></div>
+        </div>
+      </div>
+
+      <!-- 6. DOCUMENTACIÓN EXISTENTE -->
+      <div class="question-block">
+        <div class="question-title">6. ¿De qué documentación dispone actualmente?</div>
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> Factura de compra / Recibo de galería / Subasta</label>
+          <label class="check-item"><input type="checkbox"> Fotos de archivo familiar o notas manuscritas</label>
+          <label class="check-item"><input type="checkbox"> Certificado o dictamen pericial previo</label>
+          <label class="check-item"><input type="checkbox"> Documentación notarial, judicial o testamentaria</label>
+          <label class="check-item"><input type="checkbox"> Catálogo razonado, libro o mención bibliográfica</label>
+          <label class="check-item"><input type="checkbox"> NINGUNA documentación (se parte desde cero)</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <div>Luis Manuel Almeida Luis · Tasador de Arte y Especialista en Patrimonio Cultural</div>
+      <div>Contacto: <strong>luisluisalmeida58@gmail.com</strong></div>
+      <div>Página 1 de 3 (Continúa en Pág. 2)</div>
+    </div>
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- PÁGINA 2 — ESPAÑOL -->
+  <!-- ========================================== -->
+  <div class="sheet">
+    <div>
+      <div class="header-box" style="padding: 4px 10px; margin-bottom: 5px;">
+        <div class="header-name" style="font-size: 20pt;">Luis Manuel Almeida Luis</div>
+        <div class="header-subtitle" style="font-size: 7.5pt;">Formulario de Tasación · Contexto, Antecedentes & Condiciones</div>
+      </div>
+    </div>
+
+    <div class="content-flow">
+      <!-- 7. PROCEDENCIA / ORIGEN -->
+      <div class="question-block" style="border-top: none; padding-top: 0;">
+        <div class="question-title">7. Historial y procedencia del bien <span class="hint">(Clave para valorar procedencia)</span></div>
+        <div style="font-size: 6.8pt; color: #4A5059; margin-bottom: 2px;">
+          ¿Cómo llegó el bien a sus manos (herencia familiar, compra, hallazgo, obsequio)?:
+        </div>
+        <div class="write-area">
+          <input type="text" class="write-line-input">
+          <input type="text" class="write-line-input">
+        </div>
+        <div class="fields-row" style="margin-top: 4px;">
+          <div class="field-group" style="flex: 1;">
+            <span class="field-label">¿Conoce autor, firma, fecha o atribución?:</span>
+            <label class="check-item" style="margin-right: 8px;"><input type="checkbox"> No</label>
+            <label class="check-item" style="display:flex;flex:1;"><input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">Sí → Indique:</span> <input type="text" class="form-input"></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. URGENCIA / PLAZO -->
+      <div class="question-block">
+        <div class="question-title">8. Plazo y urgencia del requerimiento</div>
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> Proceso ordinario (sin apremio de tiempo, semanas regulares)</label>
+          <label class="check-item"><input type="checkbox"> Plazo urgente (subasta cercana, entrega notarial, trámite)</label>
+          <div class="check-item" style="grid-column: span 2;">
+            <input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">Fecha judicial o fiscal inaplazable:</span> <input type="text" class="form-input" style="width: 150px;" placeholder="DíA / MES / AÑO">
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. ESTIMACIÓN PREVIA INFORMAL -->
+      <div class="question-block">
+        <div class="question-title">9. Antecedentes de valoración informal</div>
+        <div style="font-size: 6.8pt; color: #4A5059; margin-bottom: 2px;">
+          ¿Alguna persona, anticuario, subasta o web le dio antes una cifra estimada?
+        </div>
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> No</label>
+          <div class="check-item"><input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">Sí → Indique qué monto o rango le mencionaron:</span> <input type="text" class="form-input"></div>
+        </div>
+      </div>
+
+      <!-- 10. OBSERVACIONES LIBRES -->
+      <div class="question-block">
+        <div class="question-title">10. Notas adicionales u observaciones del cliente</div>
+        <div class="write-area">
+          <input type="text" class="write-line-input">
+          <input type="text" class="write-line-input">
+          <input type="text" class="write-line-input">
+        </div>
+      </div>
+
+      <!-- 11. CONDICIONES PREVIAS DEL SERVICIO -->
+      <div class="terms-box">
+        <div class="terms-title">11. Condiciones Previas del Servicio (Debe marcar para procesar la consulta)</div>
+        <div class="terms-item">
+          <input type="checkbox">
+          <div>Entiendo que se trata de un servicio profesional de tasación pericial, sujeto a evaluación previa del encargo antes de confirmar alcance y condiciones.</div>
+        </div>
+        <div class="terms-item">
+          <input type="checkbox">
+          <div>Entiendo que NO se cobra porcentaje sobre el valor tasado (ética pericial).</div>
+        </div>
+        <div class="terms-item">
+          <input type="checkbox">
+          <div>Entiendo que la inspección física y ocular directa del bien es imprescindible para emitir dictámenes formales (no se emiten certificados en base a fotos).</div>
+        </div>
+        <div class="terms-item">
+          <input type="checkbox">
+          <div>Autorizo el manejo confidencial de estos datos para la estimación del caso.</div>
+        </div>
+
+        <div class="fields-row" style="margin-top: 6px; border-top: 1px solid rgba(176, 141, 87, 0.4); padding-top: 4px;">
+          <div class="field-group" style="flex: 1;">
+            <span class="field-label">Fecha:</span>
+            <input type="text" class="form-input" style="width: 100px;" placeholder="DÍA / MES / AÑO">
+          </div>
+          <div class="field-group" style="flex: 1.5;">
+            <span class="field-label">Firma / Identificación:</span>
+            <input type="text" class="form-input">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <div>Enviar formulario completado a: <strong>luisluisalmeida58@gmail.com</strong></div>
+      <div>La Habana, Cuba</div>
+      <div>Página 2 de 3 (Fin versión español)</div>
+    </div>
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- PÁGINA 3 — INGLÉS -->
+  <!-- ========================================== -->
+  <div class="sheet">
+    <div>
+      <div class="header-box">
+        <div class="header-name">Luis Manuel Almeida Luis</div>
+        <div class="header-subtitle">Fine Art Appraiser & Heritage Expert</div>
+        <div class="header-desc">Cultural Heritage Specialist · Havana, Cuba</div>
+        <div class="header-contact">Official Email: <strong>luisluisalmeida58@gmail.com</strong></div>
+      </div>
+
+      <div class="doc-banner">
+        <h1>Appraisal Brief & Assessment Form</h1>
+        <p>Confidential Preliminary Brief · Fill manually or digitally · Submit via email</p>
+      </div>
+    </div>
+
+    <div class="content-flow">
+      <!-- 1. WHO IS REQUESTING -->
+      <div class="question-block" style="border-top: none; padding-top: 0;">
+        <div class="question-title">1. Who is requesting the appraisal?</div>
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> Property Owner / Heir</label>
+          <label class="check-item"><input type="checkbox"> Collector / Investor</label>
+          <label class="check-item"><input type="checkbox"> Attorney / Notary / Executor</label>
+          <label class="check-item"><input type="checkbox"> Institution / Museum / Church</label>
+          <label class="check-item"><input type="checkbox"> Insurance Broker / Adjuster</label>
+          <div class="check-item"><input type="checkbox"> <span style="margin-right:2px;">Other:</span> <input type="text" class="form-input"></div>
+        </div>
+        <div class="fields-row" style="margin-top: 2px;">
+          <div class="field-group" style="flex: 2;">
+            <span class="field-label">Full Name or Corporate Entity:</span>
+            <input type="text" class="form-input">
+          </div>
+          <div class="field-group" style="flex: 1.2;">
+            <span class="field-label">Residence:</span>
+            <label class="check-item" style="margin-right: 4px;"><input type="checkbox"> Cuba</label>
+            <label class="check-item"><input type="checkbox"> Abroad</label>
+          </div>
+        </div>
+        <div class="fields-row">
+          <div class="field-group" style="flex: 1.6;">
+            <span class="field-label">Contact Email:</span>
+            <input type="text" class="form-input">
+          </div>
+          <div class="field-group" style="flex: 1.4;">
+            <span class="field-label">Acting for third party?</span>
+            <label class="check-item" style="margin-right: 4px;"><input type="checkbox"> No</label>
+            <label class="check-item"><input type="checkbox"> Yes → Principal: <input type="text" class="form-input" style="width: 50px;"></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. PHYSICAL LOCATION -->
+      <div class="question-block">
+        <div class="question-title">2. Physical location of assets <span class="hint">(Required for inspection logistics)</span></div>
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> Private Residence / Office</label>
+          <label class="check-item"><input type="checkbox"> Museum / Institutional Gallery</label>
+          <div class="check-item"><input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">In another Cuban province:</span> <input type="text" class="form-input"></div>
+          <div class="check-item"><input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">Abroad (Country/City):</span> <input type="text" class="form-input"></div>
+          <label class="check-item"><input type="checkbox"> In bond / Customs / Legal custody</label>
+          <label class="check-item"><input type="checkbox"> Dispersed / Multiple sites / Unverified location</label>
+        </div>
+      </div>
+
+      <!-- 3. TYPE OF ASSETS -->
+      <div class="question-block">
+        <div class="question-title">3. Type of asset(s) to appraise <span class="hint">(Select all that apply)</span></div>
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> Painting (oil, acrylic, canvas)</label>
+          <label class="check-item"><input type="checkbox"> Documents / Rare books / Archive</label>
+          <label class="check-item"><input type="checkbox"> Sculpture / Bronze / Carving</label>
+          <label class="check-item"><input type="checkbox"> Furniture / Decorative Arts</label>
+          <label class="check-item"><input type="checkbox"> Drawing / Print / Engraving</label>
+          <label class="check-item"><input type="checkbox"> Goldsmithing / Silver / Jewelry</label>
+          <label class="check-item"><input type="checkbox"> Sacred / Religious Art</label>
+          <label class="check-item"><input type="checkbox"> Numismatics (coins, medals)</label>
+          <label class="check-item"><input type="checkbox"> Vintage Photography</label>
+          <label class="check-item"><input type="checkbox"> Historic Textiles / Tapestries</label>
+          <label class="check-item"><input type="checkbox"> Archaeological / Ethnographic</label>
+          <div class="check-item"><input type="checkbox"> <span style="margin-right:2px;">Other:</span> <input type="text" class="form-input"></div>
+        </div>
+      </div>
+
+      <!-- 4. VOLUME & 5. PURPOSE -->
+      <div class="question-block">
+        <div class="question-title">4. Items & 5. Primary purpose</div>
+        <div class="grid-3" style="margin-bottom: 2px;">
+          <label class="check-item"><input type="checkbox"> 1 single piece</label>
+          <label class="check-item"><input type="checkbox"> 2 to 5 pieces</label>
+          <label class="check-item"><input type="checkbox"> 6 to 20 pieces</label>
+          <label class="check-item"><input type="checkbox"> 21 to 50 pieces</label>
+          <label class="check-item"><input type="checkbox"> Collection (+50)</label>
+          <label class="check-item"><input type="checkbox"> Uninventoried</label>
+        </div>
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> Estate settlement / Probate distribution</label>
+          <label class="check-item"><input type="checkbox"> Fine art insurance policy or claim</label>
+          <label class="check-item"><input type="checkbox"> Purchase, sale, or market decision</label>
+          <label class="check-item"><input type="checkbox"> Technical authentication & authorship opinion</label>
+          <label class="check-item"><input type="checkbox"> Descriptive inventory without financial valuation</label>
+          <label class="check-item"><input type="checkbox"> Condition & conservation assessment</label>
+          <label class="check-item"><input type="checkbox"> Estate valuation / Genuine market curiosity</label>
+          <label class="check-item"><input type="checkbox"> Marital settlement or property division</label>
+          <label class="check-item"><input type="checkbox"> Museum donation or institutional transfer</label>
+          <div class="check-item"><input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">Other objective:</span> <input type="text" class="form-input"></div>
+        </div>
+      </div>
+
+      <!-- 6 & 7. DOCUMENTATION & PROVENANCE -->
+      <div class="question-block">
+        <div class="question-title">6. Documentation & 7. Provenance history</div>
+        <div class="grid-2" style="margin-bottom: 2px;">
+          <label class="check-item"><input type="checkbox"> Purchase receipt / Gallery / Auction bill</label>
+          <label class="check-item"><input type="checkbox"> Prior authentication certificate or expertise</label>
+          <label class="check-item"><input type="checkbox"> Catalogue raisonné, literature, record</label>
+          <label class="check-item"><input type="checkbox"> Family archive photos / handwritten notes</label>
+          <label class="check-item"><input type="checkbox"> Notarial, judicial, probate records</label>
+          <label class="check-item"><input type="checkbox"> NO prior documentation (starting from zero)</label>
+        </div>
+        <div style="font-size: 6.8pt; color: #4A5059; margin-bottom: 1px;">
+          How did the item enter your possession (family legacy, purchase, gift)? Known artist / period?
+        </div>
+        <input type="text" class="write-line-input">
+      </div>
+
+      <!-- 8, 9, 10. TIMELINE, ESTIMATE, NOTES -->
+      <div class="question-block">
+        <div class="grid-2">
+          <label class="check-item"><input type="checkbox"> Standard timeline (weeks)</label>
+          <label class="check-item"><input type="checkbox"> Urgent (notarial / auction deadline)</label>
+        </div>
+        <div class="fields-row" style="margin-top: 2px;">
+          <div class="field-group" style="flex: 1;">
+            <span class="field-label">Prior estimate received?:</span>
+            <label class="check-item" style="margin-right: 6px;"><input type="checkbox"> No</label>
+            <div class="check-item" style="display:flex;flex:1;"><input type="checkbox"> <span style="white-space:nowrap;margin-right:2px;">Yes → Stated estimate:</span> <input type="text" class="form-input"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. ENGAGEMENT ACKNOWLEDGEMENT -->
+      <div class="terms-box" style="padding: 4px 6px;">
+        <div class="terms-title" style="font-size: 6.5pt;">11. Engagement Acknowledgement</div>
+        <div class="terms-item">
+          <input type="checkbox">
+          <div>I understand this is a professional valuation service, subject to preliminary assessment before confirming scope and terms.</div>
+        </div>
+        <div class="terms-item">
+          <input type="checkbox">
+          <div>I understand NO percentage fee is charged on the appraised value. Direct physical inspection is required for official opinions. I authorize confidential handling of this information.</div>
+        </div>
+
+        <div class="fields-row" style="margin-top: 4px; border-top: 1px solid rgba(176, 141, 87, 0.4); padding-top: 3px;">
+          <div class="field-group" style="flex: 1;">
+            <span class="field-label">Date:</span>
+            <input type="text" class="form-input" style="width: 90px;" placeholder="DD / MM / YYYY">
+          </div>
+          <div class="field-group" style="flex: 1.5;">
+            <span class="field-label">Signature:</span>
+            <input type="text" class="form-input">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <div>Submit completed form to: <strong>luisluisalmeida58@gmail.com</strong></div>
+      <div>Luis Manuel Almeida Luis · Fine Art Appraiser & Heritage Expert · Havana, Cuba</div>
+      <div>Page 3 of 3 (English Version)</div>
+    </div>
+  </div>
+
+</body>
+</html>

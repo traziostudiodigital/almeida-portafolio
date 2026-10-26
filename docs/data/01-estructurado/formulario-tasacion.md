@@ -1,4 +1,4 @@
-# Hoja de Exploración Inicial y Encargo de Tasación
+# Formulario de Tasación y Encargo Pericial
 **Luis Manuel Almeida Luis — Tasador de Arte & Especialista en Patrimonio Cultural**  
 *Dictámenes Periciales, Catalogación y Valoración Económica · La Habana, Cuba*  
 *Contacto único oficial:* `luisluisalmeida58@gmail.com`  
@@ -30,7 +30,7 @@
 │  Especialista en Patrimonio Cultural · La Habana, Cuba                 │
 │  Contacto: luisluisalmeida58@gmail.com                                 │
 ├────────────────────────────────────────────────────────────────────────┤
-│             HOJA DE EXPLORACIÓN Y ENCARGO DE TASACIÓN                  │
+│             FORMULARIO DE TASACIÓN Y ENCARGO PERICIAL                  │
 │   (Documento Confidencial de Evaluación Preliminar · Llenar a mano o digital)  │
 └────────────────────────────────────────────────────────────────────────┘
 
@@ -134,8 +134,8 @@
 │  Cultural Heritage Specialist · Havana, Cuba                           │
 │  Contact: luisluisalmeida58@gmail.com                                  │
 ├────────────────────────────────────────────────────────────────────────┤
-│           INITIAL APPRAISAL BRIEF & ASSESSMENT FORM                    │
-│      (Preliminary Confidential Brief · Fill manually or digitally)     │
+│           APPPRAISAL FORM & ENGAGEMENT REQUEST                    │
+│      (Confidential Brief · Fill manually or digitally)     │
 └────────────────────────────────────────────────────────────────────────┘
 
 1. WHO IS REQUESTING THE APPRAISAL?
