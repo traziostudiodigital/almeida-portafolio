@@ -17,6 +17,12 @@
       "tipo": "python-utilities",
       "build": null,
       "descripcion": "Scripts PDF/Word independientes de Node"
+    },
+    "blog": {
+      "scope": "blog/",
+      "tipo": "astro-estatico",
+      "build": null,
+      "descripcion": "Blog profesional Luis Manuel Almeida. Estructurado desde la zona conceptual en docs/data/02-entrevista-blog/blog-conceptual/. Contenido en Markdown con frontmatter, Cloudflare Pages gratis. Ruta bajo subdominio o /blog/ del dominio web. Reservado, sin deploy hasta tanto no haya Tarjeta A definitiva y contenido VERDE/AMARILLO verificable."
     }
   }
 }

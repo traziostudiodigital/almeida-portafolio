@@ -1,0 +1,43 @@
+TIT-001: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-002: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-003: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-004: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-005: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-006: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-007: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-008: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-009: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-010: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-011: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-012: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-013: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-014: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-015: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-016: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-017: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-018: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-019: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-020: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-021: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-022: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-023: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-024: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-025: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-026: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-027: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-028: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-029: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-030: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-031: seccion_id=undefined, tema=undefined, padre_id=N/A -> DIFFERENT
+TIT-032: seccion_id=B2.1 Q3, tema=C09, padre_id=N/A -> DIFFERENT
+TIT-033: seccion_id=B5.7, tema=, padre_id=N/A -> DIFFERENT
+TIT-034: seccion_id=B3.10 C09, tema=C09, padre_id=N/A -> DIFFERENT
+TIT-035: seccion_id=B4.1 C14, tema=C14, padre_id=N/A -> DIFFERENT
+TIT-036: seccion_id=B4.1 C13, tema=C13, padre_id=N/A -> DIFFERENT
+TIT-037: seccion_id=B1.6, tema=, padre_id=N/A -> DIFFERENT
+TIT-038: seccion_id=B2.1 Q16, tema=, padre_id=N/A -> DIFFERENT
+TIT-039: seccion_id=B2.1 Q7, tema=, padre_id=N/A -> DIFFERENT
+TIT-040: seccion_id=B8.F7, tema=, padre_id=N/A -> DIFFERENT
+TIT-041: seccion_id=B2.1 Q22, tema=, padre_id=N/A -> DIFFERENT
+TIT-042: seccion_id=B2.1 Q24, tema=, padre_id=N/A -> DIFFERENT
+TIT-043: seccion_id=B1.5, tema=, padre_id=N/A -> DIFFERENT

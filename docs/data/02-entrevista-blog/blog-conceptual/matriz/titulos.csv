@@ -1,0 +1,44 @@
+titulo_id,titulo,origen,tipo,tema_id,caso_id,semaforo,estado,seccion_id,fuente_bloque
+TIT-001,"Cómo se llega a un valor: investigar, cotejar, documentar y estudiar el mercado",sugerido,atraer,TEM-008,,AMARILLO,candidato,SEC-003,B2.2
+TIT-002,"Heredé una joya de familia: ¿vale lo que creo?",sugerido,atraer,TEM-010,C09,AMARILLO,candidato,SEC-001,B1.6
+TIT-003,"Ley 155 del Patrimonio Cultural: qué cambia para quien tiene obras de arte",sugerido,atraer,TEM-011,,AMARILLO,candidato,SEC-004,B8.F2
+TIT-004,"Quién interviene cuando una obra intenta salir de Cuba",sugerido,confianza,TEM-014,C17,AMARILLO,candidato,SEC-004,B3.7
+TIT-005,"Qué papeles necesitas para tasar tus obras",sugerido,convertir,TEM-009,,VERDE,candidato,SEC-003,B2.1 Q5
+TIT-006,"Cómo se forma un tasador de arte",sugerido,atraer,TEM-029,,VERDE,candidato,SEC-005,B2.1 Q15
+TIT-007,"Los postulados de la tasación, explicados",sugerido,confianza,TEM-040,,VERDE,candidato,SEC-003,B2.3
+TIT-008,"¿Por qué una obra vale más que sus materiales?",sugerido,confianza,TEM-037,,VERDE,candidato,SEC-003,B10.3
+TIT-009,"¿Para qué tasar la colección de un museo?",sugerido,convertir,TEM-026,,VERDE,candidato,SEC-005,B6.2
+TIT-010,"¿Está asegurada tu colección? Qué cubre un seguro de arte",sugerido,atraer,TEM-016,,AMARILLO,candidato,SEC-002,B5.8
+TIT-011,"Tasar en Cuba y en Europa: cuando la propiedad cambia las reglas",sugerido,atraer,TEM-032,,AMARILLO,candidato,SEC-004,B5.18
+TIT-012,"Cómo se valora un tesoro nacional",sugerido,atraer,TEM-025,C03,AMARILLO,candidato,SEC-004,B3.2
+TIT-013,"Dónde consulta un perito: diccionarios y bases para investigar a un artista",sugerido,confianza,TEM-031,,VERDE,candidato,SEC-005,B5.3
+TIT-014,"Heredé obras de arte: qué hacer antes de repartir o vender",sugerido,atraer,TEM-010,,AMARILLO,candidato,SEC-001,B3.10
+TIT-015,"Sacar una obra de Cuba: qué permiso necesitas y por qué",sugerido,atraer,TEM-014,C07,AMARILLO,candidato,SEC-004,B3.7
+TIT-016,"Errores comunes en autenticidad y atribución",fuente,atraer,TEM-004,C11,AMARILLO,candidato,SEC-002,B3.13
+TIT-017,"Tres cosas que un coleccionista novato debería saber antes de comprar",sugerido,atraer,TEM-017,,AMARILLO,candidato,SEC-002,B3.2
+TIT-018,"Efecto clima de Cuba en valor de obras; restaurador improvisado",sugerido,atraer,TEM-007,,AMARILLO,candidato,SEC-002,B1.1
+TIT-019,"¿Qué diferencia una tasación seria de una improvisada?",sugerido,confianza,TEM-028,C04,AMARILLO,candidato,SEC-003,B4.9
+TIT-020,"Tasador improvisado vs. serio; tres rasgos diferenciales",fuente,confianza,TEM-028,C08,AMARILLO,excluido,SEC-003,
+TIT-021,"Quién compra y quién subasta arte cubano fuera de Cuba",sugerido,atraer,TEM-033,C02,AMARILLO,candidato,SEC-002,B10.2
+TIT-022,"Cuadro robado, recuperado y restaurado; procedencia",sugerido,atraer,TEM-013,C10,AMARILLO,candidato,SEC-002,B3.11
+TIT-023,"El capital simbólico de los bienes culturales",fuente,confianza,TEM-037,,VERDE,candidato,SEC-005,B1.4/B10.3
+TIT-024,"La Convención UNIDROIT sobre robo y restitución de bienes",fuente,confianza,TEM-012,,AMARILLO,candidato,SEC-004,B1.4/B5.17
+TIT-025,"Fundamentos metodológicos de la tasación",fuente,confianza,TEM-008,C03,AMARILLO,candidato,SEC-003,B2.2
+TIT-026,"Diferencia entre arte moderno y arte contemporáneo",fuente,atraer,TEM-018,,VERDE,candidato,SEC-005,B1.1
+TIT-027,"Señales de falsedad: firma, soporte, material",fuente,confianza,TEM-004,C11,AMARILLO,candidato,SEC-002,B3.13
+TIT-028,"Mito vs. realidad en autenticidad",sugerido,atraer,TEM-004,C16,AMARILLO,candidato,SEC-002,B3.5
+TIT-029,"Ley 155, Convención UNESCO 1970: legislación y procedencia",fuente,confianza,TEM-011,C05,AMARILLO,candidato,SEC-004,B8.F2/B5.17
+TIT-030,"Análisis de pigmentos y ciencia aplicada a la autenticidad",sugerido,confianza,TEM-035,C16,AMARILLO,candidato,SEC-002,B3.5
+TIT-031,"Dictamen pericial en tribunales: qué es y cómo se lee",sugerido,confianza,TEM-027,C18,AMARILLO,candidato,SEC-005,B3.8
+TIT-032,"Reparto de una herencia con obras de arte: qué conviene acordar antes",sugerido,convertir,TEM-010,C09,AMARILLO,candidato,SEC-001,B2.1 Q3
+TIT-033,"La herencia, el trámite que más complica a las familias con bienes culturales",sugerido,atraer,TEM-010,,AMARILLO,candidato,SEC-001,B5.7
+TIT-034,"Unión estable y herencia: qué derechos tiene la pareja sobre las obras",sugerido,confianza,TEM-010,C09,AMARILLO,candidato,SEC-001,B3.10 C09
+TIT-035,"Divorcio con bienes en Cuba y en el extranjero: tasación y partición internacional",sugerido,confianza,TEM-010,C14,AMARILLO,candidato,SEC-001,B4.1 C14
+TIT-036,"Herencia internacional: cuando el artista vivió y trabajó en el extranjero",sugerido,atraer,TEM-010,C13,AMARILLO,candidato,SEC-001,B4.1 C13
+TIT-037,"Por qué las herencias familiares son de los casos más candentes del perito",sugerido,atraer,TEM-010,,AMARILLO,candidato,SEC-001,B1.6
+TIT-038,"Tasación, peritaje y autenticación: diferencias que todo coleccionista debe conocer",sugerido,confianza,TEM-039,,VERDE,candidato,SEC-003,B2.1 Q16
+TIT-039,"Cuánto tarda una tasación seria y de qué depende el plazo",sugerido,confianza,TEM-001,,VERDE,candidato,SEC-003,B2.1 Q7
+TIT-040,"Tres instituciones intervienen cuando una obra cruza la aduana cubana",sugerido,confianza,TEM-041,,AMARILLO,candidato,SEC-004,B8.F7
+TIT-041,"Bibliografía confiable para investigar arte cubano antes de comprar",sugerido,confianza,TEM-048,,VERDE,candidato,SEC-005,B2.1 Q22
+TIT-042,"Cómo iniciarse en el oficio de tasador de arte en Cuba",sugerido,atraer,TEM-047,,VERDE,candidato,SEC-005,B2.1 Q24
+TIT-043,"Cómo se da de baja un bien del inventario de un museo",sugerido,confianza,TEM-038,,AMARILLO,candidato,SEC-005,B1.5

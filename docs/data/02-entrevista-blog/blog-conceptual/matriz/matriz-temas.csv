@@ -1,0 +1,49 @@
+tema_id,tema,nivel,padre_id,calificacion_A,casos_ids,publicos,titulos_fuente_n,titulos_sugeridos_n,prueba_doc,semaforo,estado,bloque_origen,notas
+TEM-001,Valoración y tasación de obras de arte,tema,SEC-003,,"C03",estudiantes|clientes,0,1,"Manuscrito libro, programas de curso",AMARILLO,candidato,B1.1,Pendiente calificación A (ítems 1-7)
+TEM-002,Mercado del arte cubano y subastas,tema,SEC-002,,,coleccionistas|instituciones,0,0,"Estudios de mercado",AMARILLO,candidato,B1.1,Pendiente calificación A (ítems 1-7)
+TEM-003,Subastas de arte,tema,SEC-002,,,coleccionistas,0,0,"Catálogos subastas",AMARILLO,candidato,B1.1,Pendiente calificación A (ítems 1-7)
+TEM-004,Autenticidad y atribución,tema,SEC-002,"","C11 C16",coleccionistas|estudiantes,2,2,"Peritajes e informes comparativos",AMARILLO,candidato,B1.1,Pendiente calificación A (ítems 1-7)
+TEM-005,Falsificaciones e identificación de engaños,tema,SEC-002,,,coleccionistas,0,0,"Informes periciales",AMARILLO,candidato,B1.1,Pendiente calificación A (ítems 1-7)
+TEM-006,Firmas y monogramas,tema,SEC-002,,,estudiantes|coleccionistas,0,0,"Fichas técnicas",AMARILLO,candidato,B1.1,Pendiente calificación A (ítems 1-7)
+TEM-007,Conservación y restauración,tema,SEC-002,"","C01 C04",coleccionistas|familias,0,1,"Documentos de conservación",AMARILLO,candidato,B1.1,Pendiente calificación A (ítems 1-7)
+TEM-008,Procedencia e historial,tema,SEC-002,3,"C07 C08 C17",coleccionistas|abogados,1,1,"Catálogos y certificados aduaneros",AMARILLO,candidato,B1.1,Tarjeta A rectificada
+TEM-009,Inventarios y fichas catalográficas,tema,SEC-001,3,"C01 C09 C12",familias|instituciones,0,1,"Fichas catalográficas propias",AMARILLO,candidato,B1.1,Tarjeta A rectificada
+TEM-010,Herencia y partición de bienes culturales,tema,SEC-001,3,"C01 C09 C14",familias|abogados,0,3,"Jurisprudencia civil y dictámenes",AMARILLO,candidato,B1.1/B1.6,Tema candente de autoridad única
+TEM-011,Legislación del patrimonio cubano (Ley 155),tema,SEC-004,3,"C04 C05 C08",abogados|instituciones,1,1,"Ley 155/2022 y Decreto 92/2023",AMARILLO,candidato,B1.1/F2,Respaldo legal directo
+TEM-012,Convenciones y legislación internacional,tema,SEC-004,3,"C04 C05 C13",instituciones|abogados,1,0,"Convención UNESCO 1970 y UNIDROIT 1995",AMARILLO,candidato,B1.1/B1.4,Respaldo tratados internacionales
+TEM-013,Tráfico ilícito de bienes culturales,tema,SEC-004,3,"C07 C10 C17",instituciones|policía,0,1,"Informes policiales y resoluciones",AMARILLO,candidato,B1.1/B3.7,Casos de restitución
+TEM-014,Salida y exportación de patrimonio,tema,SEC-004,3,"C05 C17",diáspora|coleccionistas,0,2,"Certificados de exportación CNPC",AMARILLO,candidato,B1.1/B3.7,Trámites de aduana
+TEM-015,Importación y regreso de patrimonio,tema,SEC-004,3,"C13",diáspora|coleccionistas,0,0,"Permisos de importación",AMARILLO,candidato,B1.1,Sin casos detallados aún
+TEM-016,Seguros de arte,tema,SEC-002,3,,aseguradoras|coleccionistas,0,1,"Pólizas y tasaciones previas",AMARILLO,candidato,B1.1/B5.8,Cultura de seguros baja en Cuba
+TEM-017,Coleccionismo: cómo empezar y errores,tema,SEC-002,3,"C03 C10",coleccionistas|novatos,0,1,"Guía de inicio de colección",VERDE,candidato,B1.1/B4.3,Candidato a arranque del blog
+TEM-018,Historia del arte cubano por períodos,tema,SEC-005,3,,estudiantes|investigadores,1,0,"Textos y publicaciones",VERDE,candidato,B1.1,Contenido académico
+TEM-019,Artistas y escuelas,tema,SEC-005,3,,estudiantes|coleccionistas,0,0,"Diccionarios y monografías",VERDE,candidato,B1.1,Etiqueta transversal
+TEM-020,Bienes y archivos de grandes personalidades,tema,SEC-005,3,"C12",investigadores|instituciones,0,0,"Inventarios de personalidades",AMARILLO,candidato,B1.1/B3.12,Carpentier, Loynaz, Cabrera
+TEM-021,Artes decorativas y antigüedades,tema,SEC-002,3,,coleccionistas|estudiantes,0,0,"Catálogos de antigüedades",AMARILLO,candidato,B1.1,Porcelanas, cristales, marfiles
+TEM-022,"Libros raros, documentos y manuscritos",tema,SEC-005,2,,investigadores|bibliófilos,0,0,"Fichas de manuscritos",AMARILLO,candidato,B1.1,Nivel 2 de Tarjeta A
+TEM-023,Obra gráfica y fotografía,tema,SEC-002,3,"C11",coleccionistas|estudiantes,0,0,"Grabados y peritajes",AMARILLO,candidato,B1.1,Caso Picasso
+TEM-024,"Numismática, filatelia y objetos históricos",tema,SEC-002,1,,coleccionistas,0,0,"Colecciones secundarias",AMARILLO,candidato,B1.1,Nivel 1 de Tarjeta A
+TEM-025,Arqueología subacuática y pecios,tema,SER-001,3,"C03 C04 C06",instituciones|investigadores,0,1,"Informes arqueológicos y dictámenes",VERDE,candidato,B1.1/B3.2,Diferenciador único internacional
+TEM-026,Museología y gestión de colecciones,tema,SEC-005,2,,instituciones|curadores,0,1,"Planes de inventario museal",VERDE,candidato,B1.1/B6.2,Nivel 2 de Tarjeta A
+TEM-027,Peritaje judicial y dictámenes,tema,SEC-005,3,"C18",tribunales|abogados,0,1,"Dictámenes judiciales anonimizados",AMARILLO,candidato,B1.1/B3.8,Demanda recurrente en tribunales
+TEM-028,Ética profesional del perito,tema,SEC-003,3,"C04 C08",estudiantes|clientes,2,1,"Código de ética del perito",AMARILLO,candidato,B1.1/B4.9,Tasador serio vs improvisado
+TEM-029,Metodología docente y formación de peritos,tema,SEC-005,3,,estudiantes|postgrado,0,1,"Planes de estudio y programas",VERDE,candidato,B1.1/B6.1,Cursos San Jerónimo y UH
+TEM-030,Investigación histórica y archivística,tema,SEC-005,2,,investigadores|estudiantes,0,0,"Fuentes documentales",VERDE,candidato,B1.1,Nivel 2 de Tarjeta A
+TEM-031,Documentación técnica y fotográfica,tema,SEC-005,3,,estudiantes|peritos,0,1,"Fichas técnicas y fotos",VERDE,candidato,B1.1/B5.3,Uso de Bénézit y diccionarios
+TEM-032,Comparación Cuba–Europa en propiedad y mercado,tema,SEC-005,2,,diáspora|internacional,0,1,"Estudios comparados",AMARILLO,candidato,B1.1/B5.18,Diferencias propiedad privada/estatal
+TEM-033,Patrimonio cubano en la diáspora,tema,SEC-002,3,"C02 C05",diáspora|coleccionistas,0,1,"Informes de subastas internacionales",AMARILLO,candidato,B1.1/B10.2,Mercado exterior
+TEM-034,Restitución y repatriación de bienes,tema,SEC-004,3,"C13 C17",instituciones|abogados,0,0,"Resoluciones de devolución",AMARILLO,candidato,B1.1/B3.7,Convenio UNIDROIT
+TEM-035,Análisis técnico de materiales y pruebas científicas,tema,SEC-005,2,"C16",estudiantes|peritos,0,1,"Informes de laboratorio de pigmentos",AMARILLO,candidato,B1.1/B3.5,Pruebas químicas de pigmentos
+TEM-036,Crítica y teoría del arte,tema,SEC-005,1,,estudiantes,0,0,"Ensayos críticos",AMARILLO,candidato,B1.1,Nivel 1 de Tarjeta A
+TEM-037,Capital simbólico de los bienes culturales,nicho,SEC-005,3,,estudiantes|investigadores,1,1,"Capítulo del libro inédito",VERDE,candidato,B1.4/B10.3,Artículo soñado por Luis
+TEM-038,Baja de un bien cultural del inventario de un museo,nicho,SEC-005,3,,instituciones|curadores,0,0,"Procedimiento de baja institucional",AMARILLO,candidato,B1.5,Nicho técnico institucional
+TEM-039,Relación investigación -> documentación -> tasación,nicho,SEC-003,3,,estudiantes|clientes,0,0,"Esquema metodológico de 4 pasos",VERDE,candidato,B1.5/B2.2,Pilar metodológico
+TEM-040,Postulados de la tasación,nicho,SEC-003,3,,estudiantes|postgrado,0,1,"Apuntes de clase",VERDE,candidato,B2.3,Educativo para estudiantes
+TEM-041,Retención en aduana y certificado de exportación,nicho,SEC-004,3,"C17",diáspora|viajeros,0,0,"Normativa aduanera y resoluciones",AMARILLO,candidato,B3.7/F7,Explicador de aduana
+TEM-042,Derecho del patrimonio (Ley 155 y Decreto 92),nicho,SEC-004,3,"C04 C05",abogados|notarios,0,0,"Ley 155/2022 y Decreto 92/2023",AMARILLO,candidato,B5.12/F2,Público jurídico
+TEM-043,Valoración de colecciones de museos e instituciones,nicho,SEC-005,3,"C03",instituciones|museos,0,0,"Metodología para colecciones públicas",VERDE,candidato,B6.2,Demanda de museos
+TEM-044,Valoración para aseguradoras y traslados al exterior,nicho,SEC-003,3,,aseguradoras|coleccionistas,0,0,"Fichas de traslado seguro",AMARILLO,candidato,B5.8/B10.1,Internacional
+TEM-045,Biblioteca de recursos periciales (modelos y guías),nicho,SEC-005,3,,estudiantes|peritos,0,0,"Modelo dictamen en blanco, guías",VERDE,candidato,B5.3/B7.5,Recursos descargables
+TEM-046,Sobre el perito (cartas de aval y trayectoria),nicho,SEC-005,3,,todos,0,0,"Cartas de aval, premios, títulos",VERDE,candidato,B6.7/B7.9,Página sobre el autor
+TEM-047,Formación de tasadores y estudiantes,nicho,SEC-005,3,,estudiantes|aspirantes,0,0,"Programas de talleres",VERDE,candidato,B5.1-5.4/Q15,Captación educativa
+TEM-048,Fuentes de consulta pericial y diccionarios internacionales,nicho,SEC-005,3,,estudiantes|peritos,0,0,"Reseña Bénézit y diccionarios cubanos",VERDE,candidato,B5.3/F10,Guía de recursos
