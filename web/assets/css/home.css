@@ -604,3 +604,10 @@
     clip-path: polygon(26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%, 0 26px);
   }
 }
+
+/* Pausa fuera del viewport o con la pestaña oculta; cursor-hero.js
+   controla la clase sin alterar el estado visual al volver al hero. */
+#main-content.hero--pausa .coleccion-dispersa::before,
+#main-content.hero--pausa .tarjeta-nicho {
+  animation-play-state: paused;
+}

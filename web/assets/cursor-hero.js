@@ -22,6 +22,7 @@
   let linePos = { x: 0, y: 0 };
   let isDesktop = false;
   let isInitialized = false;
+  let isHeroVisible = true;
 
   const CONFIG = {
     lineOpacity: 0.4,
@@ -44,6 +45,40 @@
 
   function checkDesktop() {
     return window.innerWidth >= CONFIG.desktopBreakpoint && hasFinePointer() && !prefersReducedMotion();
+  }
+
+  function canAnimate() {
+    return isDesktop && isHeroVisible && !document.hidden && canvas !== null && ctx !== null;
+  }
+
+  function syncAnimationState() {
+    if (canAnimate()) {
+      startAnimation();
+    } else {
+      stopAnimation();
+    }
+  }
+
+  function initVisibilityControl() {
+    const hero = document.getElementById('main-content');
+    if (!hero) return;
+
+    const syncVisibility = () => {
+      const isPaused = !isHeroVisible || document.hidden;
+      hero.classList.toggle('hero--pausa', isPaused);
+      syncAnimationState();
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        isHeroVisible = entries[0].isIntersecting;
+        syncVisibility();
+      }, { rootMargin: '80px 0px', threshold: 0 });
+      observer.observe(hero);
+    }
+
+    document.addEventListener('visibilitychange', syncVisibility);
+    syncVisibility();
   }
 
   function updateRect() {
@@ -81,8 +116,8 @@
         updateRect();
         resizeCanvas();
         if (wasDesktop !== isDesktop) {
-          isDesktop ? startAnimation() : stopAnimation();
-        } else if (isDesktop) {
+          syncAnimationState();
+        } else if (canAnimate()) {
           wakeUp();
         }
       }, 150);
@@ -118,7 +153,7 @@
   }
 
   function onMouseMove(e) {
-    if (!isDesktop) return;
+    if (!canAnimate()) return;
     if (!cachedRect) return;
 
     mousePos.x = e.clientX - cachedRect.left;
@@ -179,8 +214,9 @@
   }
 
   function renderLoop() {
-    if (!isDesktop) {
+    if (!canAnimate()) {
       isLoopRunning = false;
+      animationFrameId = null;
       return;
     }
     const continues = drawCross();
@@ -193,13 +229,13 @@
   }
 
   function wakeUp() {
-    if (!isDesktop || isLoopRunning) return;
+    if (!canAnimate() || isLoopRunning) return;
     isLoopRunning = true;
     animationFrameId = requestAnimationFrame(renderLoop);
   }
 
   function startAnimation() {
-    if (!isDesktop) return;
+    if (!canAnimate()) return;
     wakeUp();
     document.addEventListener('mousemove', onMouseMove, { passive: true });
   }
@@ -220,14 +256,11 @@
   function init() {
     if (isInitialized) return;
     isDesktop = checkDesktop();
-    if (!isDesktop) {
-      isInitialized = true;
-      return;
-    }
-    if (initCanvas()) {
+    if (isDesktop && initCanvas()) {
       startAnimation();
     }
     isInitialized = true;
+    initVisibilityControl();
   }
 
   window.CursorHero = {

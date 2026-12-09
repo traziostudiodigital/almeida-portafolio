@@ -43,7 +43,7 @@ Cualquier menú, listado o bloque de navegación que enumere los nichos de espec
   - **Malla de Acceso Directo (Jerarquía 1-6):**
     - Enlace destacado a Inicio (`index.html`).
     - Grid 2x3 o lista ordenada con los 6 nichos en prioridad oficial.
-  - **Footer Mínimo:** Derechos reservados y contacto directo (`luisluisalmeida58@gmail.com`).
+  - **Footer Mínimo:** Derechos reservados y contacto directo (`contacto@almeidaarte.com`).
 
 ---
 
@@ -55,7 +55,7 @@ Cualquier menú, listado o bloque de navegación que enumere los nichos de espec
   - **Titular:** Luis Manuel Almeida Luis.
   - **Título / Rol:** Especialista en Patrimonio Cultural y Tasación de Obras de Arte.
   - **Ubicación / Domicilio:** La Habana, Cuba.
-  - **Correo electrónico de contacto:** `luisluisalmeida58@gmail.com`.
+  - **Correo electrónico de contacto:** `contacto@almeidaarte.com`.
   - **Nota:** El contacto se realiza principalmente por correo electrónico.
 - **Cláusulas Principales:**
   1. *Propiedad Intelectual:* Los textos, metodologías y contenidos de este sitio son propiedad exclusiva de Luis Manuel Almeida Luis. Prohibida la reproducción total o parcial sin autorización.
@@ -70,7 +70,7 @@ Cualquier menú, listado o bloque de navegación que enumere los nichos de espec
   2. *Cero Cesión a Terceros:* Los datos recopilados mediante formulario o comunicación directa nunca serán vendidos, alquilados ni transferidos a ninguna entidad externa.
   3. *Uso Exclusivo:* Los datos recogidos (nombre, correo, teléfono, descripción del encargo) se emplearán únicamente para la evaluación preliminar y comunicación del presupuesto/encargo pericial.
   4. *Retención Mínima:* Los datos se conservarán exclusivamente el tiempo indispensable para procesar la solicitud o cumplir exigencias legales y procesales.
-  5. *Derechos del Usuario:* Posibilidad de solicitar rectificación o eliminación de sus datos de contacto enviando un correo a `luisluisalmeida58@gmail.com`.
+  5. *Derechos del Usuario:* Posibilidad de solicitar rectificación o eliminación de sus datos de contacto enviando un correo a `contacto@almeidaarte.com`.
 
 #### 3. Estrategia de Analítica Cookieless (Cero Banner de Cookies)
 - **Implementación:** Se adopta un motor de analítica ligera **sin cookies ni rastreo personal** (ej. Cloudflare Web Analytics / GoatCounter free tier).
@@ -91,7 +91,7 @@ Cualquier menú, listado o bloque de navegación que enumere los nichos de espec
   - `_gotcha` / honeypot (input text oculto anti-spam)
 - **Validación Client-Side Nativa:** Atributos HTML5 (`required`, `pattern`, `minlength`) con mensajes custom vía JS.
 - **Fallback Automático (Cero Pérdida de Contacto):** Si la API del endpoint estático falla o la conexión 3G interrumpe la petición `fetch`, un script de contingencia abre un enlace mailto directo con los datos precargados:
-  `mailto:luisluisalmeida58@gmail.com?subject=Consulta%20Pericial&body=...`
+  `mailto:contacto@almeidaarte.com?subject=Consulta%20Pericial&body=...`
 
 #### 2. Página de Confirmación Post-Envío (`gracias.html`)
 - **Indexación:** `<meta name="robots" content="noindex, nofollow">`.
@@ -100,7 +100,7 @@ Cualquier menú, listado o bloque de navegación que enumere los nichos de espec
   - Subtítulo ES: *"Gracias por contactar. Su solicitud será evaluada con la más absoluta confidencialidad pericial en un plazo máximo de 24-48 horas hábiles."* / EN: *"Thank you for reaching out. Your request will be evaluated under strict appraisal confidentiality within 24-48 business hours."*
 - **Acciones Post-Envío:**
    - Botón principal: Regresar al Inicio (`index.html`).
-   - Botón secundario: Contacto urgente mediante correo electrónico (luisluisalmeida58@gmail.com).
+   - Botón secundario: Contacto urgente mediante correo electrónico (contacto@almeidaarte.com).
 
 ---
 
@@ -174,7 +174,7 @@ Declara únicamente las 7 páginas públicas principales con prioridad SEO audit
   - Bloque de navegación (Mapa de sitio) con enlace a Home y los 6 nichos (jerarquía oficial 1-6).
   - Bloque de datos legales: Aviso Legal, Política de Privacidad, Contacto.
   - **Línea de Crédito:** Línea final discreta en `Source Serif 4`, peso `300`, tamaño `xs` (`text-xs font-light tracking-wide`): 
-    *"Desarrollado por Trazio Studio"* (Enlace a `traziostudio.com`, con subrayado que se dibuja mediante CSS progresivo en hover).
+    *"Desarrollado por Trazio Studio"* (Enlace a `trazio.net`, con subrayado que se dibuja mediante CSS progresivo en hover).
 - **Visual:** Sutil, discreto, sin competencia visual con el contenido pericial.
 
 ## 🛠️ 3. RECOMENDACIONES DE MODELOS IA Y ESTRATEGIA DE DELEGACIÓN
