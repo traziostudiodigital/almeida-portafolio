@@ -32,3 +32,7 @@ yarn-error.log*
 cotizador/assets/
 fonts/
 assets/
+
+# Formulario: salidas sincronizadas necesarias para el despliegue
+!web/formulario/assets/
+!web/formulario/assets/**

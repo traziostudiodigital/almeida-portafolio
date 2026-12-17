@@ -1,0 +1,4 @@
+# Permitir el rastreo para que los motores puedan leer las directivas noindex.
+# Este sitio privado no publica sitemap.
+User-agent: *
+Allow: /

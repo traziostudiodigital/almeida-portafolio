@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Asistente privado para preparar una solicitud de tasación y encargo pericial.">
+  <meta name="robots" content="noindex, nofollow, nosnippet, max-image-preview:none">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#EAE7E2">
+  <title>Formulario de Tasación y Encargo Pericial | Almeida</title>
+  <link rel="preload" href="/assets/fonts/alex-brush.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/formulario.css">
+</head>
+<body>
+  <a class="ff-skip-link" href="#ff-contenido">Saltar al contenido principal</a>
+
+  <header class="ff-header">
+    <div class="ff-shell ff-header__inner">
+      <div class="ff-brand" aria-label="Luis Manuel Almeida, perito tasador">
+        <span class="ff-brand__name">Luis Manuel Almeida</span>
+        <span class="ff-brand__role">Perito tasador y valuador de arte</span>
+      </div>
+      <span class="ff-private-label">Acceso privado</span>
+    </div>
+  </header>
+
+  <main id="ff-contenido" class="ff-shell ff-main">
+    <section class="ff-progress" aria-label="Progreso del formulario">
+      <div class="ff-progress__labels">
+        <span id="ff-progress-step">Información inicial</span>
+        <span id="ff-progress-count">Paso 0 de 8</span>
+      </div>
+      <progress id="ff-progress-bar" class="ff-progress__bar" max="8" value="0">0 de 8</progress>
+    </section>
+
+    <form id="ff-form" class="ff-form" autocomplete="off" novalidate>
+      <div id="ff-app" data-form-id="formulario-tasacion-encargo-pericial">
+        <section class="ff-step" data-step="0" aria-labelledby="ff-step-title">
+          <p class="ff-eyebrow">Formulario de tasación y encargo pericial</p>
+          <h1 id="ff-step-title" class="ff-step__title">Antes de comenzar</h1>
+          <p class="ff-step__intro">
+            Responda un cuestionario guiado para preparar la evaluación preliminar de su encargo.
+            Al finalizar podrá generar un documento PDF en tamaño Carta con las respuestas proporcionadas.
+          </p>
+
+          <div class="ff-notice" role="note" aria-labelledby="ff-privacy-title">
+            <h2 id="ff-privacy-title" class="ff-notice__title">Sus datos permanecen en esta sesión</h2>
+            <ul class="ff-privacy-list">
+              <li>Las respuestas se conservan únicamente en la memoria de esta página; no se envían ni se almacenan en un servidor.</li>
+              <li>Si cierra o recarga la página, los datos se eliminarán y deberá comenzar de nuevo.</li>
+              <li>Al terminar, descargue el documento y envíelo a <strong>luisluisalmeida58@gmail.com</strong>. La web no realiza envíos automáticos.</li>
+            </ul>
+          </div>
+
+          <noscript>
+            <p class="ff-alert ff-alert--warning">Active JavaScript para utilizar el asistente. Este formulario no envía información a ningún servidor.</p>
+          </noscript>
+        </section>
+      </div>
+
+      <nav id="ff-step-actions" class="ff-actions" aria-label="Navegación del formulario"></nav>
+      <p id="ff-status" class="ff-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    </form>
+  </main>
+
+  <footer class="ff-footer">
+    <div class="ff-shell ff-footer__inner">
+      <span>Confidencial · Sin almacenamiento persistente</span>
+      <span>Documento no enviado automáticamente</span>
+    </div>
+  </footer>
+
+  <script src="/assets/vendor/pdf-lib.min.js" defer></script>
+  <script src="/assets/vendor/fontkit.min.js" defer></script>
+  <script src="/assets/js/formulario-data.js" defer></script>
+  <script src="/assets/js/state.js" defer></script>
+  <script src="/assets/js/validation.js" defer></script>
+  <script src="/assets/js/pdf.js" defer></script>
+  <script src="/assets/js/share.js" defer></script>
+  <script src="/assets/js/steps.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

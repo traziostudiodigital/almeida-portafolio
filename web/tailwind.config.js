@@ -4,7 +4,8 @@ module.exports = {
     './componentes/**/*.html',
     './plantillas/**/*.html',
     './assets/chat-ia.html',
-    './assets/css/**/*.css'
+    './assets/css/**/*.css',
+    '!./formulario/**'
   ],
   theme: {
     extend: {

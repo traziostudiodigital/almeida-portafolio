@@ -6,6 +6,13 @@
       "build": "node web/compilar.js",
       "descripcion": "Landing pública, se toca poco, requiere QA crítico antes de deploy"
     },
+    "formulario": {
+      "scope": "web/formulario/",
+      "fuentes": "docs/formulario-tasacion/",
+      "tipo": "cloudflare-pages-private-static",
+      "build": "node scripts/sync_formulario_web.js",
+      "descripcion": "Asistente privado de tasación, aislado del portafolio y sin backend; las salidas web se generan desde el esquema canónico"
+    },
     "cotizador": {
       "scope": "cotizador/",
       "tipo": "offline-exe",
@@ -14,9 +21,9 @@
     },
     "scripts": {
       "scope": "scripts/",
-      "tipo": "python-utilities",
+      "tipo": "python-node-utilities",
       "build": null,
-      "descripcion": "Scripts PDF/Word independientes de Node"
+      "descripcion": "Utilidades independientes de Python y Node para documentos, datos y sincronización"
     },
     "blog": {
       "scope": "blog/",
