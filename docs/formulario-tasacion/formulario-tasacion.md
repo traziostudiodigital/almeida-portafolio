@@ -1,7 +1,7 @@
 # Hoja de Formulario de Tasación y Encargo Pericial
 **Luis Manuel Almeida Luis — Tasador de Arte & Especialista en Patrimonio Cultural**  
 *Dictámenes Periciales, Catalogación y Valoración Económica · La Habana, Cuba*  
-*Contacto único oficial:* `luisluisalmeida58@gmail.com`  
+*Contacto único oficial:* `contacto@almeidaarte.com`<br>
 *Documento maestro para generación de PDF (3 páginas continuas: P1–P2 Español, P3 Inglés)*  
 *Identidad visual: colores y tipografía de `web/assets/css/styles.css`*
 
@@ -17,7 +17,7 @@
 | **Tipografía de firma** | `'Alex Brush', cursive` | Nombre titular en cabecera |
 | **Tipografía de lectura** | `'Source Serif 4', Georgia, serif` | Preguntas, etiquetas, notas y condiciones |
 | **Disposición de campos** | **Horizontal (Grid 2 y 3 columnas)** | Evita listas verticales kilométricas y agrupa visualmente las opciones |
-| **Contacto en cabecera/pie**| **Únicamente correo electrónico** | Cero teléfonos en todo el impreso |
+| **Contacto en cabecera/pie**| **Correo preferente; WhatsApp si ya se dispone del contacto** | Sin enlaces ni envíos automáticos |
 | **Formato y salida** | Letter (215.9 × 279.4 mm) | Páginas continuas (P1–P2 Español, P3 Inglés) |
 
 ---
@@ -28,7 +28,7 @@
 ┌────────────────────────────────────────────────────────────────────────┐
 │  LUIS MANUEL ALMEIDA LUIS       Tasador de Arte & Perito Patrimonial   │
 │  Especialista en Patrimonio Cultural · La Habana, Cuba                 │
-│  Contacto: luisluisalmeida58@gmail.com                                 │
+│  Contacto: contacto@almeidaarte.com                                 │
 ├────────────────────────────────────────────────────────────────────────┤
 │             FORMULARIO DE TASACIÓN Y ENCARGO PERICIAL                  │
 │   (Documento Confidencial de Evaluación Preliminar · Llenar a mano o digital)  │
@@ -125,6 +125,7 @@
     [ ] Autorizo el manejo confidencial de estos datos para la estimación del caso.
 
     Fecha: _____ / _____ / _________       Firma / Identificación: _______________
+    Envíelo a contacto@almeidaarte.com (preferente) o por WhatsApp, si ya tiene el contacto de Almeida.
 ```
 
 ---
@@ -135,7 +136,7 @@
 ┌────────────────────────────────────────────────────────────────────────┐
 │  LUIS MANUEL ALMEIDA LUIS       Fine Art Appraiser & Heritage Expert   │
 │  Cultural Heritage Specialist · Havana, Cuba                           │
-│  Contact: luisluisalmeida58@gmail.com                                  │
+│  Contact: contacto@almeidaarte.com                                  │
 ├────────────────────────────────────────────────────────────────────────┤
 │             APPPRAISAL FORM & ENGAGEMENT REQUEST                    │
 │      (Confidential Brief · Fill manually or digitally)     │

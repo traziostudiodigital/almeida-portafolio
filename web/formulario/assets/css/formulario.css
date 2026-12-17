@@ -14,6 +14,8 @@
   --ff-color-muted: #5b6067;
   --ff-color-accent: #b08d57;
   --ff-color-accent-dark: #80653d;
+  --ff-color-carbon: #2e3238;
+  --ff-color-gold-light: #e6c98d;
   --ff-color-border: rgba(46, 50, 56, 0.18);
   --ff-color-error: #9c352f;
   --ff-color-error-background: #fff3f1;
@@ -468,6 +470,33 @@ textarea.ff-input {
 
 .ff-alert--warning {
   background: var(--ff-color-warning-background);
+}
+
+.ff-final-notice {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ff-color-gold-light);
+  border-left: 4px solid var(--ff-color-gold-light);
+  border-radius: var(--ff-radius);
+  background: var(--ff-color-carbon);
+  color: var(--ff-color-gold-light);
+  box-shadow: 0 0.5rem 1.25rem rgba(46, 50, 56, 0.12);
+  overflow-wrap: anywhere;
+}
+
+.ff-final-notice__title {
+  margin: 0 0 0.35rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ff-final-notice__text {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.55;
 }
 
 .ff-alert--error {

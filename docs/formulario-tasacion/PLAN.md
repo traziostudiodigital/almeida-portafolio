@@ -4,7 +4,7 @@
 - **Ubicación en repositorio**: `web/formulario/`
 - **Subdominio de publicación**: `formulario.almeidaarte.com`
 - **Fuente de control editorial**: `docs/formulario-tasacion/`
-- **Estado**: Fases 1–4 implementadas y verificadas; Fase 5 en curso: 5.1 y 5.2 verificadas localmente; 5.3 en curso con el proyecto Pages `formulario-almeida` creado, pendiente de publicar los archivos en `origin/main`, reintentar el despliegue y vincular el dominio. Documento maestro para ejecución modular en distintas sesiones.
+- **Estado**: Fases 1–5 implementadas y verificadas en producción (2026-12-17). En la revisión posterior se actualiza el contacto oficial a `contacto@almeidaarte.com`, se admite WhatsApp como vía alternativa y se refuerza visualmente el aviso de entrega manual. Documento maestro para ejecución modular en distintas sesiones.
 
 ---
 
@@ -153,7 +153,7 @@ Al desmarcar una opción condicional o cambiar un radio de Sí a No, la aplicaci
    - **Ver / Abrir PDF**: Abre el blob en nueva pestaña/visor.
    - **Descargar PDF**: Descarga directa mediante elemento `<a>` con atributo `download`.
    - **Compartir PDF**: Invoca `navigator.share({ files: [file] })` con fallback a descarga si no se admite.
-4. Aviso final persistente: *«Documento no enviado. Descárguelo y envíelo a luisluisalmeida58@gmail.com»*.
+4. Aviso final persistente y destacado en carbón con texto dorado: *«Documento no enviado. Descárguelo y envíelo preferiblemente por correo a contacto@almeidaarte.com o por WhatsApp, si ya tiene el contacto de Almeida»*.
 5. Al volver a cualquier paso de edición, el PDF anterior se invalida y su URL local se revoca; al generar de nuevo se sustituye el archivo temporal anterior.
 
 ---
@@ -225,7 +225,7 @@ Esto redirige cualquier intento de acceso directo por ruta en la web principal h
 ### FASE 5: Integración, QA y Protocolo de Despliegue
 - **5.1 — Completada localmente (2026-12-16)**: Recorrido integral superado en Chrome de escritorio y con emulación móvil de 390 px y 320 px. Se verificaron validación progresiva, condicionales y exclusividades, revisión/edición, generación, apertura y descarga real de PDF Carta, invalidación al editar, borrado al recargar, ausencia de excepciones JavaScript y de peticiones externas. Las pruebas automatizadas (26) y las comprobaciones sintácticas también pasan. Queda la comprobación en dispositivos móviles físicos tras el despliegue.
 - **5.2 — Completada (2026-12-16)**: Creado `web/_redirects` con las redirecciones `302` previstas. `node compilar.js` y `node validar-html.js` terminan con 0 errores; el hash SHA-256 de `web/output.css` no cambia y el compilador no modifica `web/formulario/index.html`.
-- **5.3 — En curso**: El proyecto Cloudflare Pages `formulario-almeida` ya está creado y apunta a `traziostudiodigital/almeida-portafolio`, rama `main`, sin build command y con salida `web/formulario`. El primer despliegue falló porque esa carpeta aún no existía en `origin/main`. Falta publicar el commit aislado del formulario, reintentar el despliegue, vincular `formulario.almeidaarte.com` y verificar SSL, cabeceras `noindex` y descargas móviles.
+- **5.3 — Completada (2026-12-17)**: Despliegue de `95ab7e9` en Cloudflare Pages `formulario-almeida` y dominio `formulario.almeidaarte.com` activo. Se verificaron HTTPS 200, TLS 1.3 y certificado autorizado, cabeceras CSP y `noindex`, `robots.txt`, 404 personalizado, redirecciones `302` desde la web principal y disponibilidad del portafolio y del chat de IA.
 
 ---
 

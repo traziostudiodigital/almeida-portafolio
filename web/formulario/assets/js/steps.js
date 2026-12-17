@@ -115,9 +115,9 @@
         'Si cierra o recarga la página, los datos se eliminarán y deberá comenzar de nuevo.'
       ].forEach((text) => list.append(element(doc, 'li', '', text)));
       const delivery = element(doc, 'li');
-      delivery.append('Al terminar, descargue el documento y envíelo a ');
+      delivery.append('Al terminar, descargue el documento y envíelo preferiblemente por correo a ');
       delivery.append(element(doc, 'strong', '', schema.delivery.email));
-      delivery.append('. La web no realiza envíos automáticos.');
+      delivery.append(' o por WhatsApp, si ya tiene el contacto de Almeida. La web no realiza envíos automáticos.');
       list.append(delivery);
       notice.append(noticeTitle, list);
       section.append(notice);
@@ -298,7 +298,12 @@
         const pagesText = `${generatedResult.pageCount} ${generatedResult.pageCount === 1 ? 'página' : 'páginas'} Carta`;
         generationNote.append(element(doc, 'p', 'ff-generation-note__text',
           `${generatedFile.name} · ${pagesText}${generatedResult.annexPageCount ? ` · ${annexText}` : ''}.`));
-        generationNote.append(element(doc, 'p', 'ff-alert ff-alert--warning', schema.delivery.finalNotice));
+        const finalNotice = element(doc, 'div', 'ff-alert ff-final-notice');
+        finalNotice.append(
+          element(doc, 'h3', 'ff-final-notice__title', 'Documento no enviado'),
+          element(doc, 'p', 'ff-final-notice__text', schema.delivery.finalNotice)
+        );
+        generationNote.append(finalNotice);
 
         const documentActions = element(doc, 'div', 'ff-document-actions');
         [

@@ -83,9 +83,9 @@
   },
   "delivery": {
     "filenamePattern": "formulario-tasacion-YYYY-MM-DD.pdf",
-    "email": "luisluisalmeida58@gmail.com",
+    "email": "contacto@almeidaarte.com",
     "automaticSubmission": false,
-    "finalNotice": "Documento no enviado. Descárguelo y envíelo a luisluisalmeida58@gmail.com"
+    "finalNotice": "Descárguelo y envíelo preferiblemente por correo a contacto@almeidaarte.com o por WhatsApp, si ya tiene el contacto de Almeida."
   },
   "steps": [
     {

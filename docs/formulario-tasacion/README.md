@@ -54,6 +54,7 @@ node scripts/sync_formulario_web.js --check
 - Las zonas con marcadores impresos de fecha se cubren antes de escribir el valor digital para evitar superposiciones.
 - `share.js` crea un `File` denominado `formulario-tasacion-YYYY-MM-DD.pdf`, administra URLs `blob:` temporales y permite abrir, descargar o compartir. Si Web Share no está disponible o falla, la alternativa es la descarga; cancelar la acción no fuerza una descarga.
 - Volver a editar invalida el documento anterior y revoca su URL. La aplicación no realiza envíos automáticos ni confirma recepción.
+- El aviso final usa fondo carbón y texto dorado de alto contraste. Indica como vía preferente el correo `contacto@almeidaarte.com` y admite WhatsApp únicamente si el cliente ya dispone del contacto de Almeida.
 
 ## Pruebas
 
