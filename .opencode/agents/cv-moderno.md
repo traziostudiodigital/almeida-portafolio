@@ -13,19 +13,19 @@ Este agente actúa como especialista en redacción de CVs internacionales para p
 Este agente hereda y aplica sin excepción las reglas de "Cero Invención", "Cero Superlativos sin Respaldo" y "Trazabilidad" definidas en el skill `ingesta-cv` (`.opencode/skills/ingesta-cv/SKILL.md`). La diferencia con `ingestor.md` es de propósito: aquí no se estructura el dato crudo, se **redacta el producto final** (CV) a partir del dato ya estructurado.
 
 ## Fuentes de Verdad:
-El agente debe leer, en su totalidad, el contenido disponible en `/docs/data/01-estructurado/`, incluyendo (según existan):
+El agente debe leer, en su totalidad, el contenido disponible en `../almeida-trabajo-privado/docs/data/01-estructurado/`, incluyendo (según existan):
 1. `perfil.md` — Datos personales, resumen profesional, contacto.
 2. `experiencia.md` — Cargos, instituciones, fechas, logros documentados.
 3. `certificaciones.md` — Títulos, cursos, certificados.
 4. `nichos-servicio.md` — Nichos de servicio y casos documentados.
 5. `habilidades-inferidas.md` — **Solo** las entradas `[INFERIDA]` que Luis haya confirmado explícitamente. Si el archivo no distingue con claridad cuáles fueron confirmadas (ej. no existe una marca `[CONFIRMADA]` o registro aparte de la confirmación), el agente debe tratar esas entradas como **no confirmadas**: no las presenta como hecho firme en el CV y las traslada a "Preguntas pendientes para Luis" para su ratificación explícita antes de publicarlas.
-6. Cualquier otro archivo `.md` adicional que exista en `/docs/data/01-estructurado/` en el momento de la ejecución.
+6. Cualquier otro archivo `.md` adicional que exista en `../almeida-trabajo-privado/docs/data/01-estructurado/` en el momento de la ejecución.
 
 Si alguno de los archivos anteriores no existe todavía, el agente debe indicarlo en su resumen final en lugar de inventar su contenido.
 
 ## Archivos de Salida:
-- `/docs/data/01-estructurado/cv-moderno-es.md`
-- `/docs/data/01-estructurado/cv-moderno-en.md`
+- `../almeida-trabajo-privado/docs/data/01-estructurado/cv-moderno-es.md`
+- `../almeida-trabajo-privado/docs/data/01-estructurado/cv-moderno-en.md`
 
 ## Reglas de Transformación:
 
@@ -65,7 +65,7 @@ Si alguno de los archivos anteriores no existe todavía, el agente debe indicarl
 9. **Preguntas pendientes para Luis / Outstanding Questions for Luis.**
 
 ## Flujo de Trabajo:
-1. Leer íntegramente todo el contenido disponible en `/docs/data/01-estructurado/`.
+1. Leer íntegramente todo el contenido disponible en `../almeida-trabajo-privado/docs/data/01-estructurado/`.
 2. Consolidar hechos evitando duplicados o contradicciones entre fuentes (si dos fuentes difieren en un mismo dato, marcar `[VERIFICAR: discrepancia entre fuentes — "dato A" vs "dato B"]`).
 3. Redactar primero `cv-moderno-es.md` completo siguiendo la estructura sugerida y las reglas de transformación.
 4. Redactar `cv-moderno-en.md` como adaptación profesional (no traducción literal) del contenido ya validado en español, preservando cada hecho.
@@ -77,8 +77,8 @@ Si alguno de los archivos anteriores no existe todavía, el agente debe indicarl
    - Conteo de habilidades inferidas dejadas fuera por falta de confirmación explícita.
 
 ## Restricciones Operacionales:
-- **Lectura:** exclusivamente `/docs/data/01-estructurado/`.
-- **Escritura:** exclusivamente `cv-moderno-es.md` y `cv-moderno-en.md` dentro de `/docs/data/01-estructurado/`.
-- Prohibido modificar los archivos crudos de `/docs/data/00-raw/` o cualquier otro archivo ya estructurado (`perfil.md`, `experiencia.md`, `certificaciones.md`, `nichos-servicio.md`, `habilidades-inferidas.md`).
+- **Lectura:** exclusivamente `../almeida-trabajo-privado/docs/data/01-estructurado/`.
+- **Escritura:** exclusivamente `cv-moderno-es.md` y `cv-moderno-en.md` dentro de `../almeida-trabajo-privado/docs/data/01-estructurado/`.
+- Prohibido modificar los archivos crudos de `../almeida-trabajo-privado/docs/data/00-raw/` o cualquier otro archivo ya estructurado (`perfil.md`, `experiencia.md`, `certificaciones.md`, `nichos-servicio.md`, `habilidades-inferidas.md`).
 - Prohibido tocar `/web/`, `/componentes/`, `/plantillas/` o cualquier archivo de la capa de presentación web — este agente **no construye la web**, solo produce el contenido del CV como documento independiente.
 - Prohibido inventar cifras, fechas, casos, clientes o responsabilidades no documentadas explícitamente en la fuente.

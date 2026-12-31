@@ -103,7 +103,7 @@ Se utilizan estrictamente 2 familias tipográficas:
 ### 1. RECURSO — Cursor-Líneas con Frase Rotativa (Solo en el Home Desktop):
 - Exclusivo para escritorio con puntero fino (deshabilitado en dispositivos táctiles / `hover: none` o pantallas táctiles).
 - Un par de líneas finas (1px, color acento `#B08D57` al 40-50% de opacidad) que siguen al cursor con leve delay/easing (no rígido 1:1).
-- En el punto de cruce o proximidad inmediata, una frase corta rotativa (fuente pequeña en Source Serif 4 light 300, tracking amplio, mayúsculas sobrias) tomada de `/docs/data/01-estructurado/frases-luis.md`.
+- En el punto de cruce o proximidad inmediata, una frase corta rotativa (fuente pequeña en Source Serif 4 light 300, tracking amplio, mayúsculas sobrias) tomada de `../almeida-trabajo-privado/docs/data/01-estructurado/frases-luis.md`.
 - La frase rota cada 6–8 segundos con un fade suave (nunca transición abrupta).
 
 ### 2. RECURSO — Scroll-Reveal para Páginas de Nicho:

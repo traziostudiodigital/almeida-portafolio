@@ -8,19 +8,19 @@
     },
     "formulario": {
       "scope": "web/formulario/",
-      "fuentes": "docs/formulario-tasacion/",
+      "fuentes": "../almeida-trabajo-privado/docs/formulario-tasacion/",
       "tipo": "cloudflare-pages-private-static",
-      "build": "node scripts/sync_formulario_web.js",
+      "build": "node ../almeida-trabajo-privado/scripts/sync_formulario_web.js",
       "descripcion": "Asistente privado de tasación, aislado del portafolio y sin backend; las salidas web se generan desde el esquema canónico"
     },
     "cotizador": {
-      "scope": "cotizador/",
+      "scope": "../almeida-trabajo-privado/cotizador/",
       "tipo": "offline-exe",
       "build": null,
       "descripcion": "App standalone, no se despliega con la web, ya optimizado, NO tocar su patrón"
     },
     "scripts": {
-      "scope": "scripts/",
+      "scope": "../almeida-trabajo-privado/scripts/",
       "tipo": "python-node-utilities",
       "build": null,
       "descripcion": "Utilidades independientes de Python y Node para documentos, datos y sincronización"
@@ -29,7 +29,7 @@
       "scope": "blog/",
       "tipo": "astro-estatico",
       "build": null,
-      "descripcion": "Blog profesional Luis Manuel Almeida. Estructurado desde la zona conceptual en docs/data/02-entrevista-blog/blog-conceptual/. Contenido en Markdown con frontmatter, Cloudflare Pages gratis. Ruta bajo subdominio o /blog/ del dominio web. Reservado, sin deploy hasta tanto no haya Tarjeta A definitiva y contenido VERDE/AMARILLO verificable."
+      "descripcion": "Blog profesional Luis Manuel Almeida. Estructurado desde ../almeida-trabajo-privado/docs/data/02-entrevista-blog/blog-conceptual/. Contenido en Markdown con frontmatter, Cloudflare Pages gratis. Ruta bajo subdominio o /blog/ del dominio web. Reservado, sin deploy hasta tanto no haya Tarjeta A definitiva y contenido VERDE/AMARILLO verificable."
     }
   }
 }

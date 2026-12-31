@@ -21,7 +21,7 @@ Este documento define la arquitectura de información, la estructura de páginas
    - Cada página de nicho posee metadatos únicos (`<title>`, `<meta name="description">`, `canonical`) y bloque `Schema.org` específico para posicionamiento orgánico B2B.
    - Aplican el paquete de scroll-reveal lateral alternado y líneas separadoras de acento que se dibujan progresivamente.
 3. **Módulo Cotizador Desacoplado:**
-   - La herramienta de cotización pericial (`/cotizador/`) es un sistema autónomo de uso interno/privado. **No se menciona, no se enlaza ni se referencia en ningún punto del sitio web público.**
+   - La herramienta de cotización pericial (`../almeida-trabajo-privado/cotizador/`) es un sistema autónomo de uso interno/privado. **No se menciona, no se enlaza ni se referencia en ningún punto del sitio web público.**
 4. **Canales de Contacto Directo:**
    - **WhatsApp Directo:** Enlace rápido asistido con mensajes pre-estructurados según el nicho de procedencia.
    - **Formulario al Correo Electrónico:** Formulario formal de encargo confidencial para solicitud de peritajes y dictámenes.
@@ -78,7 +78,7 @@ html              html            html            html            html          
 
 ## 📂 4. Convención de Archivos y Componentes
 
-Siguiendo `docs/ARCHITECTURE.md`:
+Siguiendo `../almeida-trabajo-privado/docs/ARCHITECTURE.md`:
 - `web/plantillas/`:
   - `index.template.html` (Home viewport fijo)
   - `nicho-coleccionistas.template.html`
@@ -167,7 +167,7 @@ Para reflejar la jerarquía visual y comercial solicitada, el selector constará
 > **Nota:** Este agente ya NO construye el sitio desde cero — la web (`web/`) está completa y en producción. Su rol actual es **definir y ajustar la arquitectura de información** para contenido NUEVO que se añada al ecosistema, tales como:
 > - La estructura del blog futuro ( proyecto Astro, repo separado).
 > - Cambios de navegación o reorganización de nichos.
-> - Integración de nuevas páginas complementarias bajo las mismas directrices de `docs/ARCHITECTURE.md`.
+> - Integración de nuevas páginas complementarias bajo las mismas directrices de `../almeida-trabajo-privado/docs/ARCHITECTURE.md`.
 
 ---
 

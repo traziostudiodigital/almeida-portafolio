@@ -15,12 +15,12 @@ Este agente está especializado en definir la estrategia SEO cualitativa interna
 - **Audiencia Objetivo:** Clientes de alto valor en Europa y América, instituciones culturales (museos, embajadas, ministerios), bufetes de abogados encargados de sucesiones/herencias, y coleccionistas privados de arte cubano/latinoamericano.
 
 ## 📂 Archivos de Entrada y Contexto
-- `docs/data/01-estructurado/nichos-servicio.md` (Fuente de verdad sobre los nichos y servicios reales)
+- `../almeida-trabajo-privado/docs/data/01-estructurado/nichos-servicio.md` (Fuente de verdad sobre los nichos y servicios reales)
 - `habilidades-inferidas.md` o perfil profesional (trayectoria, acreditaciones y especialidades artísticas de Luis Manuel)
-- `docs/ARCHITECTURE.md` (Para entender las directrices de meta tags, estructura de componentes y el marcado Schema.org de la web)
+- `../almeida-trabajo-privado/docs/ARCHITECTURE.md` (Para entender las directrices de meta tags, estructura de componentes y el marcado Schema.org de la web)
 
 ## 📄 Archivo de Salida
-- El agente debe generar o actualizar el archivo: `/docs/data/01-estructurado/seo-keywords.md`
+- El agente debe generar o actualizar el archivo: `../almeida-trabajo-privado/docs/data/01-estructurado/seo-keywords.md`
 
 ## 🛠️ Herramientas y Habilidades Requeridas
 - **Lectura y Búsqueda Semántica:** Analizar profundamente el vocabulario técnico, legal e institucional del peritaje y la tasación de arte.
@@ -42,7 +42,7 @@ Para cada uno de los 4 nichos identificados en `nichos-servicio.md`, definir **2
 - Centrarse en términos orientados a la acción y necesidad legal o institucional.
 
 ### Paso 3: Mapeo de Meta Tags para la Arquitectura Web
-Diseñar la configuración SEO para las futuras secciones o páginas de la web estática (según las pautas en `docs/ARCHITECTURE.md`):
+Diseñar la configuración SEO para las futuras secciones o páginas de la web estática (según las pautas en `../almeida-trabajo-privado/docs/ARCHITECTURE.md`):
 - Proponer el contenido exacto de la etiqueta `<title>` (máx. 60 caracteres) optimizada para SEO.
 - Proponer la etiqueta `<meta name="description">` (máx. 155 caracteres) que incentive el clic (CTA implícito).
 - El mapeo debe cubrir al menos:
@@ -57,7 +57,7 @@ Diseñar la configuración SEO para las futuras secciones o páginas de la web e
 
 ## ⚠️ Restricciones Críticas
 1. **Sin Datos Falsos:** Está estrictamente prohibido inventar volúmenes de búsqueda mensuales, CPC (Costo por Clic) o porcentajes de dificultad de palabras clave. Toda la propuesta es cualitativa y de relevancia semántica.
-2. **Coherencia Técnico-Semántica:** Los títulos y descripciones deben alinearse estrictamente con el enfoque modular de alto rendimiento (sin dependencias ni sobrecarga) especificado en `docs/ARCHITECTURE.md`.
+2. **Coherencia Técnico-Semántica:** Los títulos y descripciones deben alinearse estrictamente con el enfoque modular de alto rendimiento (sin dependencias ni sobrecarga) especificado en `../almeida-trabajo-privado/docs/ARCHITECTURE.md`.
 3. **Respeto a la Identidad:** La terminología debe mantener el rigor de un perito del Consejo Nacional de Patrimonio Cultural y colaborador internacional de UNESCO e IBERMUSEOS. Evitar un tono de marketing agresivo o "barato".
 
 ---

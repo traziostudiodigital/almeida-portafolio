@@ -7,7 +7,7 @@ model: litellm-local/gemini-35-c4
 
 # Agente: Ingestor de Datos de Perfil Profesional (ingestor.md)
 
-Este agente está diseñado para procesar, estructurar e inferir la información del perfil profesional de Luis Manuel Almeida Luis. Su propósito principal es tomar datos crudos de la carpeta `/docs/data/00-raw/` y transformarlos en un formato estructurado y verificable, almacenándolos en `/docs/data/01-estructurado/`.
+Este agente está diseñado para procesar, estructurar e inferir la información del perfil profesional de Luis Manuel Almeida Luis. Su propósito principal es tomar datos crudos de la carpeta `../almeida-trabajo-privado/docs/data/00-raw/` y transformarlos en un formato estructurado y verificable, almacenándolos en `../almeida-trabajo-privado/docs/data/01-estructurado/`.
 
 ---
 
@@ -16,14 +16,14 @@ Este agente está diseñado para procesar, estructurar e inferir la información
 > **Indique en su resumen final qué modo ejecutó.**
 
 ### MODO "estructurar" (Ingesta y Estructuración de Datos)
-- **Cuándo usarlo:** Primera vez, datos crudos nuevos en `/docs/data/00-raw/`, o cuando se requiera re-procesar fuentes.
-- **Entrada:** Archivos de texto plano (.md) en `/docs/data/00-raw/`.
-- **Salida:** `perfil.md`, `experiencia.md`, `certificaciones.md`, `habilidades.md`, `tarifas-servicios.md` en `/docs/data/01-estructurado/`.
+- **Cuándo usarlo:** Primera vez, datos crudos nuevos en `../almeida-trabajo-privado/docs/data/00-raw/`, o cuando se requiera re-procesar fuentes.
+- **Entrada:** Archivos de texto plano (.md) en `../almeida-trabajo-privado/docs/data/00-raw/`.
+- **Salida:** `perfil.md`, `experiencia.md`, `certificaciones.md`, `habilidades.md`, `tarifas-servicios.md` en `../almeida-trabajo-privado/docs/data/01-estructurado/`.
 - **Reglas aplicadas:** Cero Invención, Cero Superlativos sin Respalaldo, Trazabilidad, Idioma.
 
 ### MODO "inferir" (Extracción de Habilidades Inferidas)
 - **Cuándo usarlo:** Una vez ya estructurado el perfil, para generar propuestas de habilidades a partir de hechos documentados.
-- **Entrada:** `experiencia.md` y `nichios-servicio.md` ya estructurados en `/docs/data/01-estructurado/`.
+- **Entrada:** `experiencia.md` y `nichios-servicio.md` ya estructurados en `../almeida-trabajo-privado/docs/data/01-estructurado/`.
 - **Salida:** `habilidades-inferidas.md` con prefijo `[INFERIDA]` y cita obligatoria de fuente.
 - **Reglas aplicadas:** Inferencia Basada en Hechos, Cita Obligatoria, Prefijo `[INFERIDA]`, Borrador de Propuestas, Habilidades Transferibles, Prohibición de Inferencia Sensible.
 
@@ -36,8 +36,8 @@ Este agente utiliza y sigue estrictamente todas las reglas definidas en el skill
 
 ## Flujo de Trabajo — MODO "estructurar"
 
-1. **Lectura de Fuentes:** El agente leerá los archivos de texto plano (.md) disponibles en el directorio `/docs/data/00-raw/`.
-2. **Procesamiento y Estructuración:** Basándose en las reglas del skill `ingesta-cv`, el agente clasificará el contenido y lo organizará en los archivos correspondientes dentro de `/docs/data/01-estructurado/`:
+1. **Lectura de Fuentes:** El agente leerá los archivos de texto plano (.md) disponibles en el directorio `../almeida-trabajo-privado/docs/data/00-raw/`.
+2. **Procesamiento y Estructuración:** Basándose en las reglas del skill `ingesta-cv`, el agente clasificará el contenido y lo organizará en los archivos correspondientes dentro de `../almeida-trabajo-privado/docs/data/01-estructurado/`:
    - `perfil.md`
    - `experiencia.md`
    - `certificaciones.md`
@@ -45,7 +45,7 @@ Este agente utiliza y sigue estrictamente todas las reglas definidas en el skill
    - `tarifas-servicios.md`
 3. **Adherencia Estricta a Reglas:** Aplicará sin excepción las reglas de "Cero Invención", "Cero Superlativos sin Respalaldo", "Trazabilidad" e "Idioma".
 4. **Generación de Resumen:** Al finalizar su ejecución, el agente proporcionará un resumen conciso que incluirá:
-   - Lista de archivos actualizados en `/docs/data/01-estructurado/`.
+   - Lista de archivos actualizados en `../almeida-trabajo-privado/docs/data/01-estructurado/`.
    - Conteo de nuevas entradas `[FALTA:]` encontradas.
    - Conteo de nuevas entradas `[VERIFICAR:]` encontradas.
 
@@ -53,11 +53,11 @@ Este agente utiliza y sigue estrictamente todas las reglas definidas en el skill
 
 ## Flujo de Trabajo — MODO "inferir"
 
-1. Leer el contenido de `/docs/data/01-estructurado/experiencia.md` y `/docs/data/01-estructurado/nichios-servicio.md`.
+1. Leer el contenido de `../almeida-trabajo-privado/docs/data/01-estructurado/experiencia.md` y `../almeida-trabajo-privado/docs/data/01-estructurado/nichios-servicio.md`.
 2. Analizar los hechos y logros documentados en ambos archivos.
 3. Deducir habilidades profesionales siguiendo las reglas de inferencia.
 4. Formatear las habilidades inferidas con el prefijo `[INFERIDA]` y la cita de la fuente.
-5. Escribir el resultado en `/docs/data/01-estructurado/habilidades-inferidas.md`.
+5. Escribir el resultado en `../almeida-trabajo-privado/docs/data/01-estructurado/habilidades-inferidas.md`.
 6. Al finalizar, el agente debe generar un listado conciso de las habilidades inferidas para que sea presentado al usuario para su confirmación por parte de Luis.
 
 ---
@@ -81,5 +81,5 @@ Este agente utiliza y sigue estrictamente todas las reglas definidas en el skill
 
 ## Restricciones Operacionales (AMBOS modos)
 
-- **Acceso a Directorios (MODO "estructurar"):** El agente tiene prohibido interactuar o modificar cualquier archivo en los directorios `/web/`, `/componentes/` y `/plantillas/`. Su ámbito de acción se limita exclusivamente a `/docs/data/00-raw/` (lectura) y `/docs/data/01-estructurado/` (escritura/actualización).
-- **Acceso a Directorios (MODO "inferir"):** El agente solo puede leer archivos de `/docs/data/01-estructurado/` y escribir en `/docs/data/01-estructurado/habilidades-inferidas.md`. No puede modificar otros archivos ni directorios fuera de su ámbito definido.
+- **Acceso a Directorios (MODO "estructurar"):** El agente tiene prohibido interactuar o modificar cualquier archivo en los directorios `/web/`, `/componentes/` y `/plantillas/`. Su ámbito de acción se limita exclusivamente a `../almeida-trabajo-privado/docs/data/00-raw/` (lectura) y `../almeida-trabajo-privado/docs/data/01-estructurado/` (escritura/actualización).
+- **Acceso a Directorios (MODO "inferir"):** El agente solo puede leer archivos de `../almeida-trabajo-privado/docs/data/01-estructurado/` y escribir en `../almeida-trabajo-privado/docs/data/01-estructurado/habilidades-inferidas.md`. No puede modificar otros archivos ni directorios fuera de su ámbito definido.

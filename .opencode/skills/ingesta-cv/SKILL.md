@@ -6,11 +6,11 @@ Este skill define el proceso de convertir información desordenada del perfil pr
 ## Reglas Obligatorias para Agentes:
 
 1. **FUENTE DE DATOS:**
-   - Los archivos `.md` ya convertidos a texto plano residen en `/docs/data/00-raw/`.
+   - Los archivos `.md` ya convertidos a texto plano residen en `../almeida-trabajo-privado/docs/data/00-raw/`.
    - Estos archivos son la fuente cruda intocable y **nunca deben ser editados directamente** por el agente.
 
 2. **SALIDA ESTRUCTURADA:**
-   - El agente debe clasificar y escribir el contenido limpio y estructurado en `/docs/data/01-estructurado/`.
+   - El agente debe clasificar y escribir el contenido limpio y estructurado en `../almeida-trabajo-privado/docs/data/01-estructurado/`.
    - Los archivos de salida deben ser los siguientes:
      - `perfil.md`: Contendrá datos personales, resumen profesional y contacto.
      - `experiencia.md`: Detallará cada trabajo (empresa, cargo, fechas inicio-fin, logros con números/hechos concretos, no adjetivos).
@@ -33,5 +33,5 @@ Este skill define el proceso de convertir información desordenada del perfil pr
    - Ejemplo de formato: `<!-- Fuente: CV_Luis_Manuel_Almeida_Luis.md -->`
 
 6. **IDIOMA:**
-   - Los archivos generados en `/docs/data/01-estructurado/` deben ser escritos en **español**.
+   - Los archivos generados en `../almeida-trabajo-privado/docs/data/01-estructurado/` deben ser escritos en **español**.
    - La traducción a inglés para la web es una fase posterior y no debe realizarse en este skill.

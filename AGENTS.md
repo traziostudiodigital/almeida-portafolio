@@ -1,15 +1,17 @@
+# Mapa de Repositorios (3 repos git independientes, NO mezclar)
+- `RAIZ` = `.` (`web/`, `src/`, `tools/`, `assets/`, `fonts/`)
+- `BLOG` = `./blog/` (repo `blog-almeida`; ver `blog/AGENTS.md`)
+- `PRIV` = `../almeida-trabajo-privado/` (`docs/`, `cotizador/`, `archive/`, `fotos/`, `scripts/`)
+
 # Router: Blog de Almeida
-Este directorio contiene varios proyectos. Si la tarea es del BLOG (blog.almeidaarte.com), lee PRIMERO, en este orden:
-1. D:\Desarrollo Web\almeida-portafolio\blog\AGENTS.md
-2. D:\Desarrollo Web\almeida-portafolio\blog\ROADMAP.md
-3. D:\Desarrollo Web\almeida-portafolio\blog\DECISIONES.md
-Si la tarea toca contenido editorial o el pipeline de artículos, lee además D:\Desarrollo Web\almeida-portafolio\docs\data\02-entrevista-blog\blog-conceptual\AGENTS.md y PENDIENTES.md.
-Para las demás carpetas (web\, cotizador\, docs\ fuera del blog) no apliques las reglas del blog salvo que se indique.
+Si la tarea es del BLOG (blog.almeidaarte.com), lee en orden: `blog/AGENTS.md`, `blog/ROADMAP.md`, `blog/DECISIONES.md`.
+Si toca contenido editorial/pipeline, lee además `../almeida-trabajo-privado/docs/data/02-entrevista-blog/blog-conceptual/AGENTS.md`.
+Para `web/`, `src/` y `tools/` no apliques reglas del blog salvo que se indique.
 
 # Router: Formulario de Tasación
-Si la tarea afecta a `web/formulario/`, `docs/formulario-tasacion/` o `scripts/sync_formulario_web.js`, lee primero `docs/formulario-tasacion/PLAN.md` y `docs/formulario-tasacion/README.md`.
+Si la tarea afecta a `web/formulario/` o sus fuentes en `PRIV`, lee `../almeida-trabajo-privado/docs/formulario-tasacion/PLAN.md` y `README.md`.
 
-- La fuente canónica ejecutable es `docs/formulario-tasacion/formulario-tasacion.schema.json`.
+- Fuente canónica: `../almeida-trabajo-privado/docs/formulario-tasacion/formulario-tasacion.schema.json`.
 - No edites manualmente `web/formulario/assets/js/formulario-data.js` ni `web/formulario/assets/pdf/formulario-tasacion-carta.pdf`: son salidas generadas.
-- Tras cambiar el esquema o la plantilla PDF, ejecuta `node scripts/sync_formulario_web.js` desde la raíz y verifica con `node scripts/sync_formulario_web.js --check`.
+- Tras cambiar el esquema o PDF, ejecuta desde `PRIV` (o `RAIZ`): `node ../almeida-trabajo-privado/scripts/sync_formulario_web.js` y `--check`.
 - Mantén el subproyecto aislado del portafolio, sin backend, sin almacenamiento persistente y sin indexación.
